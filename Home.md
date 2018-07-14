@@ -1,45 +1,14 @@
-# Welcome to the GovHack HackerSpace Wiki!
+# GovHack Hackerspace Wiki
 
-## Software Requirement Specification Checklist
+This is a place to keep track of deadlines and tasks and to store
+specifications, design documents for GovHack Hackerspace.
 
-## Stages and Completion Dates
+# Specifications and Todos
 
-### End of July - Connection Event Sign-On
+- [Software Requirement Specification Checklist](Checklist.md)
+- [Stages and Completion Dates](Stages and Timetable.md)
+- [Todo List for Developer and Chair](Todos.md)
 
-- Users
-  - Public (unauthenticated) users
-  - Authenticated users
-  - Accounts
-  - Increased Privileges
-- Regions
-- Event Locations
-- State Events (Connection/Awards)
-- Sponsors
+## Design Documents
 
-### Mid August - Competition
-
-- Projects
-  - Teams
-- Competition
-- Challenges
-- Datasets
-
-### Late August - Judging
-
-- National Events (Red Carpet Awards)
-- Judging Criteria
-- Judging
-
-## Models
-### Design
-
-### Policies
-
-## Controller 
-### Design
-### Policies
-
-## Views 
-### Design
-### Policies
-
+- [Model Design and Policies](Model Design and Policies.md)
