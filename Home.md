@@ -5,10 +5,10 @@ specifications, design documents for GovHack Hackerspace.
 
 ## Specifications and Todos
 
-- [Software Requirement Specification Checklist](Checklist.md)
-- [Stages and Completion Dates](Stages.md)
-- [Todo List for Developer and Chair](Todos.md)
+- [Software Requirement Specification Checklist](Checklist)
+- [Stages and Completion Dates](Stages)
+- [Todo List for Developer and Chair](Todos)
 
 ## Design Documents
 
-- [Model Design and Policies](Models.md)
+- [Model Design and Policies](Models)
