@@ -1,7 +1,7 @@
 # Stages and Timetable
 
 Dot points are broad, more specific point by point stage completion tasks can
-be found in [Checklist](Checklist.md).
+be found in [Checklist](Checklist).
 
 ## End of July - Connection Event Sign-On
 
