@@ -12,9 +12,9 @@ Attribute  | Type
 id         | integer
 email      | string
 
-???
-
-[devise attributes]
++ Devise Attributes
++ Onmiauth Attributes
++ Timestamps
 
 ## ProfilePic
 
@@ -26,6 +26,8 @@ id         | integer
 source     | string
 url        | string
 
++ timestamps
+
 ### Policies
 
 #### PictureOrder
@@ -34,12 +36,9 @@ If none is specified, a User's ProfilePic should be chosen in the below order of
 priority.
 
 1. Google
-1. HackSpace
+1. GovHack
 1. Gravatar
 
-## Omniauth/Google
-
-[To be investigated further.]
 
 ## Manager
 
@@ -61,12 +60,12 @@ entities.
 
 To assign Sponsors to predetermined competition entities.
 
-Attribute     | Type
---------------|---------
-id            | integer
-user_id       | integer
-entity_type   | string
-entity_id     | integer
+Attribute        | Type
+-----------------|---------
+id               | integer
+user_id          | integer
+sponsorable_type | string
+sponsorable_id   | integer
 
 ### Policies
 
@@ -89,4 +88,21 @@ Can be extended to TeamProject
 
 ## Event
 
-## Attendance
+## Intention
+
+Attribute       | Type
+----------------|---------
+id              | integer
+gatherable_type | string
+gatherable_id   | integer
+response        | string
+privilege       | boolean
+
+## Invitation
+
+Attribute     | Type
+--------------|---------
+id            | integer
+issuer_id     | integer
+spot_id       | integer
+email         | text
