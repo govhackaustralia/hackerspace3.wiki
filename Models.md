@@ -24,24 +24,10 @@ t-shirt_size                      | string
 [banking_details]                 | [multiple]
 [flight_preferences]              | [multiple]
 [room_share_preferences]          | [multiple]
-mgmt_team                         | boolean (default: false)
-volunteer                         | boolean (default: false)
-sponsor_contact                   | boolean (default: false)
-judge                             | boolean (default: false)
-sponsor_director                  | boolean (default: false)
-competition_director              | boolean (default: false)
-chief_judge                       | boolean (default: false)
-region_director                   | boolean (default: false)
-region_support                    | boolean (default: false)
-event_host                        | boolean (default: false)
-event_support                     | boolean (default: false)
 
 + Devise Attributes
 + Onmiauth Attributes
 + Timestamps
-
- :bulb: Plan is to move all permissions into a Permission model to be merged
- with the Manager model.
 
 ### Policies
 
@@ -61,18 +47,112 @@ This will be implemented with Omniauth.
 
 Using Omniauth this can easily be extended to include other providers.
 
-## Manager
+## Assignment
 
 - [ ] Deadline - Stage 1
 
-To denote managers and contacts for Sponsor, Region, and Event.
+To denote the positions and permissions of different users on the platform.
 
-Attribute     | Type
---------------|---------
-id            | integer
-user_id       | integer
-location_type | string
-location_id   | integer
+Attribute         | Type
+------------------|---------
+id                | integer
+entityable_type   | string
+entityable_id     | integer
+assignable_type   | string
+assignable_id     | integer
+title             | string
+status            | string
+
+### Description of Attributes and Values
+
+#### Entityable Type
+
+The model instance that has the assignment to another entity.
+
+Possible values include,
+
+  - User
+  - Sponsor
+  - TeamProject
+
+#### Assignable Type
+
+The model instance that is being assigned to.
+
+Possible values include,
+
+  - Competition
+  - Sponsor
+  - Region
+  - Event
+  - Challenge
+  - TeamProject
+  - Submission
+
+#### Title
+
+The title of given to the assignment which can be used to direct policies and
+set privileges.
+
+Possible values include,
+
+  - GovHack Management Team
+  - Region Directors
+  - Region Support
+  - Event Hosts
+  - Event Support
+  - Sponsorship Director
+  - Sponsor Contact
+  - GovHack Volunteers
+  - Judges
+  - Competition Director
+  - Chief Judge
+  - Participant
+  - VIP
+  - Team Member
+  - Team Captain
+
+#### Status
+
+A label that denotes the state of the assignment.
+
+Possible values include,
+
+   - active
+   - inactive
+   - captain
+   - attending
+   - pending
+   - not-attending
+
+A full list of these combinations appear below.
+
+- Competition
+  - GovHack Management Team
+  - Competition Sponsor
+  - Competition Director
+- Sponsor
+  - Sponsorship Director
+  - Sponsor Contact
+- Region
+  - Region Directors
+  - Region Support
+  - Region Sponsor
+  - Sponsor
+- Event
+  - Event Hosts
+  - Event Support
+  - Event Sponsor
+  - Participant
+  - VIP
+- Challenge
+  - Challenge Sponsor
+  - Judge
+- TeamProject
+  - Team Captain
+  - Team Member
+- Submission
+  - Team
 
 ## ProfilePic
 
@@ -128,6 +208,23 @@ user_id    | integer
 question   | string
 answer     | text
 
+## Competition
+
+- [ ] Deadline - Stage 1
+
+Attribute  | Type
+-----------|-----
+id         | integer
+start_time | datetime
+end_time   | datetime
+
+## Checkpoint
+
+Attribute  | Type
+-----------|-----
+id         | integer
+end_time   | datetime
+
 ## Region
 
 - [ ] Deadline - Stage 1
@@ -135,6 +232,26 @@ answer     | text
 Attribute       | Type
 ----------------|---------
 id              | integer
+name            | string
+parent_id       | integer
+offset          | float
+
+### Associations
+
+#### Possible Assignments To
+
+Entity       | Title             
+-------------|-------------------
+User         | Region Director
+User         | Region Support
+Sponsor      | Region Sponsor
+
+#### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :x:   |   :x:  |       |  
+Public User             |         |        |  :x:  |  
 
 ## Event
 
@@ -159,28 +276,17 @@ operation_hours   | text
 catering          | text
 lat               | float
 long              | float
-
-:exclamation: twitter can be moved into SocialMediaHandles this will allow
-events to incorporate other platforms.
-
-### State Events Additional
-
-Attribute         | Type
-------------------|---------
 date              | date
 registration_type | string
 
+### Future
 
-### Policies
-
-#### EventStaff
-
-An event must be able to be assigned the below.
-
-- Event Host
-- Event Support
+Twitter can be moved into SocialMediaHandles this will allow events to
+incorporate other platforms.
 
 ## Sponsor
+
+- [ ] Deadline - Stage 1
 
 To hold information on organisations sponsoring competition
 entities.
@@ -194,46 +300,6 @@ approved         | boolean
 description      | text
 url              | url
 
-:exclamation: logo can be moved into ProfilePic.
-
-## Sponsorship
-
-To assign Sponsors to predetermined competition entities.
-
-Attribute        | Type
------------------|---------
-id               | integer
-user_id          | integer
-sponsorable_type | string
-sponsorable_id   | integer
-
-### Policies
-
-#### SponsorshipScope
-
-Currently sponsorship scope will be restricted to the below competition
-entities.
-
-- Event
-- Region
-- Competition
-
-##### Future
-
-Can be extended to TeamProject
-
-## Competition
-
-## Intention
-
-Attribute       | Type
-----------------|---------
-id              | integer
-gatherable_type | string
-gatherable_id   | integer
-response        | string
-privilege       | boolean
-
 ## Invitation
 
 Attribute     | Type
@@ -242,3 +308,7 @@ id            | integer
 issuer_id     | integer
 intention_id  | integer
 email         | text
+
+## FlightOption
+
+## PromoCode
