@@ -1,20 +1,59 @@
 # Model Design and Policies
 
-The below to be completed as part of Stage 1.
-
 ## User
+
+- [ ] Deadline - Stage 1
 
 To be implemented by the Devise Gem + other specified attributes required to
 meet specification.
 
-Attribute  | Type
------------|-----
-id         | integer
-email      | string
+Attribute    | Type
+-------------|-----
+id           | integer
+email        | string
+mailing_list | boolean  
 
 + Devise Attributes
 + Onmiauth Attributes
 + Timestamps
+
+### Policies
+
+#### GovHackAuthentication
+
+- [ ] Deadline - Stage 1
+
+New users can register with an e-mail and password. This will be managed by
+the Devise Gem with the below configuration options specified in implementation.
+
+Users will then by able to sign in with the same e-mail and password.
+
+#### GoogleAccountAuthentication
+
+- [ ] Deadline - Stage 1
+
+This will be implemented with Omniauth.
+
+Users will be able to both sign in and sign up with Google.
+
+##### Future
+
+Using Omniauth this can easily be extended to include other providers.
+
+#### TermsAndConditions
+
+- [ ] Deadline - Stage 1
+
+Terms and conditions will be pulled from a static location and will not be
+saved on the system.
+
+#### GovHackMailingList
+
+- [ ] Deadline - Stage 1
+
+The system will record whether the user wishes to be added to the GovHack
+mailing list.
+
 
 ## ProfilePic
 
@@ -88,6 +127,16 @@ Can be extended to TeamProject
 
 ## Event
 
+To manage information concerning all competition events.
+
+Attribute       | Type
+----------------|---------
+id              | integer
+region_id       | integer
+capacity        | integer
+
+
+
 ## Intention
 
 Attribute       | Type
@@ -104,5 +153,5 @@ Attribute     | Type
 --------------|---------
 id            | integer
 issuer_id     | integer
-spot_id       | integer
+intention_id  | integer
 email         | text
