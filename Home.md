@@ -1,7 +1,7 @@
 # GovHack Hackerspace Wiki
 
 This is a place to keep track of deadlines and tasks and to store
-specifications, design documents for GovHack Hackerspace.
+specifications, design documents for the GovHack Hackerspace.
 
 ## Specifications and Todos
 
@@ -13,4 +13,7 @@ specifications, design documents for GovHack Hackerspace.
 
 - [Model Design and Policies](Models)
 - [View Design and Policies](Views)
-- [Controller Design and Policies](Controllers)
+
+## Policy Documents
+
+- [CRUD Permissions](CRUD-Permissions)

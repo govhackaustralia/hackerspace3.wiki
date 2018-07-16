@@ -32,6 +32,16 @@
 - Region Directors
 - Region Support
 
+### Event - National Events (Red Carpet Awards)
+
+#### Create Access
+
+- GovHack Management Team
+
+#### Edit Access
+
+- GovHack Management Team
+
 ## Sponsor
 
 #### Create Access
