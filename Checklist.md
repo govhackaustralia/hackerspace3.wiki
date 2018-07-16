@@ -19,7 +19,7 @@ next to them.
 - [ ] Public users must be able to browse events.
 * Public users must be able to browse data.
 * Public users must be able to search/sort/filter data by name/region/description.
-- [ ] Public users must be able to register to attend National Events with a promo code.
+* Public users must be able to register to attend National Events with a promo code.
 * Public users must be able to download CSV non sensitive versions of all projects.
 * Public users must be able to download CSV non sensitive versions of all challenges.
 * Public users must be able to download CSV non sensitive versions of all datasets.
