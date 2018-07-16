@@ -26,11 +26,21 @@ perhaps deleting it.
 This will be able to be done with the in house password and email provided at
 signup or using Google authentication.
 
+## User Management Page
+
+Users will be able to manage all aspects of their account.
+
 ## Event Page
 
 - [ ] Deadline - Stage 1
 
 Public and Authenticated users will be able to browse events using a filter.
+
+## CSV Events
+
+- [ ] Deadline - Stage 1
+
+Users will have the option to download all events as a CSV page.
 
 ## Register to Attend Events
 
@@ -41,7 +51,5 @@ promocode unique to that event.
 
 ## Promocode
 
-@Cruion is this needed for stage one?
-
-Users will also be able to enter a promocode to find and then register for an
-event.
+Unregistered Users will also be able to enter a promocode to find and then
+register for an event.

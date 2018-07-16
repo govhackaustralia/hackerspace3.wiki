@@ -12,3 +12,4 @@ specifications, design documents for GovHack Hackerspace.
 ## Design Documents
 
 - [Model Design and Policies](Models)
+- [View Design and Policies](Views)
