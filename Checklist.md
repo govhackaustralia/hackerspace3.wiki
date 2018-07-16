@@ -79,16 +79,15 @@ Note regarding must in following: the system must allow it however unless requir
 * Accounts must not ask for travel information unless triggered by GovHack Management Team.
 * Accounts must be able to be set to ask for travel information by GovHack Management Team.
 
-
 ## Increased Privileges
 
 - [ ] Accounts can be marked as GovHack Management Team.
 - [ ] Accounts can be marked as GovHack Volunteers.
 - [ ] Accounts can be marked as Sponsor Contacts.
-- [ ] Accounts can be marked as Judges.
+* Accounts can be marked as Judges.
 - [ ] Accounts can be marked as Sponsorship Director.
 - [ ] Accounts can be marked as Competition Director.
-- [ ] Accounts can be marked as Chief Judge.
+* Accounts can be marked as Chief Judge.
 - [ ] Accounts can be marked as Region Directors.
 - [ ] Accounts can be marked as Region Support.
 - [ ] Accounts can be marked as Event Host.
@@ -145,16 +144,17 @@ Note regarding must in following: the system must allow it however unless requir
 * Team members must be able to remove themselves from a team.
 * Teams must be able to nominate one member of the team as Team Captain. Required.
 * Details of the team members are pulled from their user account.
-Regions
-* Regions must be able to be created only by GovHack Management Team.
-* Regions must be able to be edited only by GovHack Management Team.
-* Regions must have a Name. Required.
+
+## Regions
+- [ ] Regions must be able to be created only by GovHack Management Team.
+- [ ] Regions must be able to be edited only by GovHack Management Team.
+- [ ] Regions must have a Name. Required.
    * National, Queensland, Northern Territory, etc.
-* Regions must be able to have a parent Region.
-* Regions must be able to have a child Region.
-* Regions must be able to be assigned Region Directors.
-* Regions must be able to be assigned Region Support.
-* Regions must be able to have a timezone offset.
+- [ ] Regions must be able to have a parent Region.
+- [ ] Regions must be able to have a child Region.
+- [ ] Regions must be able to be assigned Region Directors.
+- [ ] Regions must be able to be assigned Region Support.
+- [ ] Regions must be able to have a timezone offset.
 
 ## Event Locations
 
@@ -326,10 +326,10 @@ Regions
 
 ## Competition
 
-* The Competition must be able to be edited by GovHack Management Team.
-* The Competition must be able to be edited by the Competition Director.
-* The Competition must be able to have starting times.
-* The Competition must be able to have ending times.
+- [ ] The Competition must be able to be edited by GovHack Management Team.
+- [ ] The Competition must be able to be edited by the Competition Director.
+- [ ] The Competition must be able to have starting times.
+- [ ] The Competition must be able to have ending times.
 * The Competition must be able to have five checkpoint times.
 
 * Each checkpoint time must be associated with a projects challenge timeslot.
