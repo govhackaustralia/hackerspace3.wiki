@@ -1,4 +1,25 @@
-# Controller Design and Policies
+# CRUD Permissions
+
+This document outlines Create, Read, Update, and Destroy (CRUD) permissions for
+instances of the application's models.
+
+A complete list of different user types can be found below.
+
+- GovHack Management Team
+- Region Directors
+- Region Support
+- Event Hosts
+- Event Support
+- Sponsorship Director
+- Sponsor Contact
+- GovHack Volunteers
+- Judges
+- Competition Director
+- Chief Judge
+- Participant
+- VIP
+- Team Member
+- Team Captain
 
 ## Event
 
