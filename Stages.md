@@ -6,10 +6,6 @@ be found in [Checklist](Checklist).
 ## End of July - Connection Event Sign-On
 
 - Users
-  - Public (unauthenticated) users
-  - Authenticated users
-  - Accounts
-  - Increased Privileges
 - Regions
 - Event Locations
 - State Events (Connection/Awards)
@@ -17,8 +13,7 @@ be found in [Checklist](Checklist).
 
 ## Mid August - Competition
 
-- Projects
-  - Teams
+- TeamProject
 - Competition
 - Challenges
 - Datasets
