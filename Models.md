@@ -7,15 +7,41 @@
 To be implemented by the Devise Gem + other specified attributes required to
 meet specification.
 
-Attribute    | Type
--------------|-----
-id           | integer
-email        | string
-mailing_list | boolean  
+Attribute                         | Type
+----------------------------------|--------------------------
+id                                | integer
+email                             | string (required)
+full_name                         | string (required)
+preferred_name                    | string
+profile_pic_source                | string
+dietary_requirements              | text
+mailing_list                      | boolean (default: false)
+challenge_sponsor_contact_place   | boolean (default: false)
+challenge_sponsor_contact_enter   | boolean (default: false)
+my_project_sponsor_contact        | boolean (default: false)
+me_govhack_contact                | boolean (default: false)
+t-shirt_size                      | string
+[banking_details]                 | [multiple]
+[flight_preferences]              | [multiple]
+[room_share_preferences]          | [multiple]
+mgmt_team                         | boolean (default: false)
+volunteer                         | boolean (default: false)
+sponsor_contact                   | boolean (default: false)
+judge                             | boolean (default: false)
+sponsor_director                  | boolean (default: false)
+competition_director              | boolean (default: false)
+chief_judge                       | boolean (default: false)
+region_director                   | boolean (default: false)
+region_support                    | boolean (default: false)
+event_host                        | boolean (default: false)
+event_support                     | boolean (default: false)
 
 + Devise Attributes
 + Onmiauth Attributes
 + Timestamps
+
+ :bulb: Plan is to move all permissions into a Permission model to be merged
+ with the Manager model.
 
 ### Policies
 
@@ -23,10 +49,7 @@ mailing_list | boolean
 
 - [ ] Deadline - Stage 1
 
-New users can register with an e-mail and password. This will be managed by
-the Devise Gem with the below configuration options specified in implementation.
-
-Users will then by able to sign in with the same e-mail and password.
+This will be implemented with Devise.
 
 #### GoogleAccountAuthentication
 
@@ -34,28 +57,26 @@ Users will then by able to sign in with the same e-mail and password.
 
 This will be implemented with Omniauth.
 
-Users will be able to both sign in and sign up with Google.
-
 ##### Future
 
 Using Omniauth this can easily be extended to include other providers.
 
-#### TermsAndConditions
+## Manager
 
 - [ ] Deadline - Stage 1
 
-Terms and conditions will be pulled from a static location and will not be
-saved on the system.
+To denote managers and contacts for Sponsor, Region, and Event.
 
-#### GovHackMailingList
-
-- [ ] Deadline - Stage 1
-
-The system will record whether the user wishes to be added to the GovHack
-mailing list.
-
+Attribute     | Type
+--------------|---------
+id            | integer
+user_id       | integer
+location_type | string
+location_id   | integer
 
 ## ProfilePic
+
+- [ ] Deadline - Stage 1
 
 To store User profile picture source locations.
 
@@ -71,6 +92,8 @@ url        | string
 
 #### PictureOrder
 
+- [ ] Deadline - Stage 1
+
 If none is specified, a User's ProfilePic should be chosen in the below order of
 priority.
 
@@ -78,22 +101,100 @@ priority.
 1. GovHack
 1. Gravatar
 
+## SocialMediaHandles
 
-## Manager
+- [ ] Deadline - Stage 1
 
-To denote managers and contacts for Sponsor, Region, and Event.
+To record the social media handles of registerd users.
 
-Attribute     | Type
---------------|---------
-id            | integer
-user_id       | integer
-location_type | string
-location_id   | integer
+Attribute  | Type
+-----------|-----
+id         | integer
+user_id    | integer
+platform   | string
+handle     | string
+
+## Feedback
+
+- [ ] Deadline - Stage 1
+
+To record such information from users as, 'how did you hear about us?', 'what
+did you think of the competition?'.
+
+Attribute  | Type
+-----------|-----
+id         | integer
+user_id    | integer
+question   | string
+answer     | text
+
+## Region
+
+- [ ] Deadline - Stage 1
+
+Attribute       | Type
+----------------|---------
+id              | integer
+
+## Event
+
+- [ ] Deadline - Stage 1
+
+To manage information concerning all competition events.
+
+Attribute         | Type
+------------------|---------
+id                | integer
+region_id         | integer (not null)
+name              | string  (not null)
+email             | string
+twitter           | string
+address           | text
+accessibility     | text
+youth_support     | text
+capacity          | integer
+parking           | text
+public_transport  | text
+operation_hours   | text
+catering          | text
+lat               | float
+long              | float
+
+:exclamation: twitter can be moved into SocialMediaHandles this will allow
+events to incorporate other platforms.
+
+### State Events Additional
+
+Attribute         | Type
+------------------|---------
+date              | date
+registration_type | string
+
+
+### Policies
+
+#### EventStaff
+
+An event must be able to be assigned the below.
+
+- Event Host
+- Event Support
 
 ## Sponsor
 
-To hold information on organisations sponsoring the competition
+To hold information on organisations sponsoring competition
 entities.
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+name             | string
+logo             | string
+approved         | boolean
+description      | text
+url              | url
+
+:exclamation: logo can be moved into ProfilePic.
 
 ## Sponsorship
 
@@ -122,20 +223,6 @@ entities.
 Can be extended to TeamProject
 
 ## Competition
-
-## Region
-
-## Event
-
-To manage information concerning all competition events.
-
-Attribute       | Type
-----------------|---------
-id              | integer
-region_id       | integer
-capacity        | integer
-
-
 
 ## Intention
 

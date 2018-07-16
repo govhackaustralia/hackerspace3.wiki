@@ -19,6 +19,21 @@ If authenticated using Google then the user will need to accept the terms and
 conditions before being able to do anything with their account other than
 perhaps deleting it.
 
+:exclamation: Terms and conditions will be pulled from a static location and
+will not be saved on the system.
+
+### Dietary Requirements
+
+- [ ] Deadline - Stage 1
+
+New users will be able to input any dietary requirements they may have.
+
+### Communication Preferences
+
+- [ ] Deadline - Stage 1
+
+New users will be able to input communication preferences.
+
 ## Sign-in Page
 
 - [ ] Deadline - Stage 1
