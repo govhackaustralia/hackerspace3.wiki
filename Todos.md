@@ -4,7 +4,7 @@ A section to show next task to complete for both parties.
 
 ## For Developer
 
-- [ ] Investigate Omniauth Google Signon.
+- [x] Investigate Omniauth Google Signon.
 - [ ] Complete Design of Models, and Controlers for review by chair.
 
 ## For Chair
