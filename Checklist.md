@@ -2,7 +2,7 @@
 
 This page is current as of 14th July 2018
 
-Points to be completed before the next the deadline have an empty checkbox
+Points to be completed before the next the deadline have a checkbox
 next to them.
 
 ## Public (unauthenticated) users
@@ -67,7 +67,7 @@ Note regarding must in following: the system must allow it however unless requir
   - [ ] Can be contacted by sponsors that are interested in my project.
   - [ ] Can be contacted by GovHack.
   - [ ] Consent to be added to the GovHack mailing list.
-* Accounts must record t-shirt size.
+- [ ] Accounts must record t-shirt size.
 * Accounts must record bank details.
 * Accounts must not ask for bank details unless triggered by GovHack Management Team.
 * Accounts must be able to be set to ask for bank details by GovHack Management Team.
@@ -82,18 +82,18 @@ Note regarding must in following: the system must allow it however unless requir
 
 ## Increased Privileges
 
-* Accounts can be marked as GovHack Management Team.
-* Accounts can be marked as GovHack Volunteers.
-* Accounts can be marked as Sponsor Contacts.
-* Accounts can be marked as Judges.
-* Accounts can be marked as Sponsorship Director.
-* Accounts can be marked as Competition Director.
-* Accounts can be marked as Chief Judge.
-* Accounts can be marked as Region Directors.
-* Accounts can be marked as Region Support.
-* Accounts can be marked as Event Host.
-* Accounts can be marked as Event Support.
-* Accounts can have Increased Permissions removed.
+- [ ] Accounts can be marked as GovHack Management Team.
+- [ ] Accounts can be marked as GovHack Volunteers.
+- [ ] Accounts can be marked as Sponsor Contacts.
+- [ ] Accounts can be marked as Judges.
+- [ ] Accounts can be marked as Sponsorship Director.
+- [ ] Accounts can be marked as Competition Director.
+- [ ] Accounts can be marked as Chief Judge.
+- [ ] Accounts can be marked as Region Directors.
+- [ ] Accounts can be marked as Region Support.
+- [ ] Accounts can be marked as Event Host.
+- [ ] Accounts can be marked as Event Support.
+- [ ] Accounts can have Increased Permissions removed.
 
 ## Projects
 Note regarding must in following: the system must allow it however unless required, the field is not mandatory for users to save the project.
@@ -158,36 +158,34 @@ Regions
 
 ## Event Locations
 
-* Event Locations must be able to be created by GovHack Management Team.
-* Event Locations must be able to be created by Region Directors.
-* Event Locations must be able to be created by Region Support.
-* Event Locations must be able to be edited by GovHack Management Team.
-* Event Locations must be able to be edited by their Region Directors.
-* Event Locations must be able to be edited by their Region Support.
-* Event Locations must be able to be edited by their Event Hosts.
-* Event Locations must be able to be edited by their Event Support.
-* Event Locations must have a Region. Required.
-* Event Locations must have a name. Required.
-* Event Locations must be able to be assigned Event Hosts.
-* Event Locations must be able to be assigned Event Support.
-* Event Locations must have an email address.
-* Event Locations must have a Twitter account.
-* Event Locations must have a name.
-* Event Locations must have an address.
-* Event Locations must have accessibility information.
-* Event Locations must have youth support information.
-* Event Locations must have a capacity.
-* Event Locations must have parking information.
-* Event Locations must have public transport information.
-* Event Locations must have hours of operation information.
-* Event Locations must have catering information.
-* Event Locations must have geographical (Lat/Long) information.
-
-* Accounts with edit permissions must be able to view registered attending accounts.
-* Accounts with edit permissions must be able to contact registered attending accounts.
-* Accounts with edit permissions must be able to add attendees without accounts.
-
-* Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
+- [ ] Event Locations must be able to be created by GovHack Management Team.
+- [ ] Event Locations must be able to be created by Region Directors.
+- [ ] Event Locations must be able to be created by Region Support.
+- [ ] Event Locations must be able to be edited by GovHack Management Team.
+- [ ] Event Locations must be able to be edited by their Region Directors.
+- [ ] Event Locations must be able to be edited by their Region Support.
+- [ ] Event Locations must be able to be edited by their Event Hosts.
+- [ ] Event Locations must be able to be edited by their Event Support.
+- [ ] Event Locations must have a Region. Required.
+- [ ] Event Locations must have a name. Required.
+- [ ] Event Locations must be able to be assigned Event Hosts.
+- [ ] Event Locations must be able to be assigned Event Support.
+- [ ] Event Locations must have an email address.
+- [ ] Event Locations must have a Twitter account.
+* ~~Event Locations must have a name.~~ :exclamation: duplicate
+- [ ] Event Locations must have an address.
+- [ ] Event Locations must have accessibility information.
+- [ ] Event Locations must have youth support information.
+- [ ] Event Locations must have a capacity.
+- [ ] Event Locations must have parking information.
+- [ ] Event Locations must have public transport information.
+- [ ] Event Locations must have hours of operation information.
+- [ ] Event Locations must have catering information.
+- [ ] Event Locations must have geographical (Lat/Long) information.
+- [ ] Accounts with edit permissions must be able to view registered attending accounts.
+- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
+- [ ] Accounts with edit permissions must be able to add attendees without accounts.
+- [ ] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
 
 ## Challenges
 
@@ -212,21 +210,21 @@ Regions
 
 ## Sponsors
 
-* Sponsors must be able to be created by GovHack Management Team.
-* Sponsors must be able to be created by Region Directors.
-* Sponsors must be able to be created by Sponsorship Director.
-* Sponsors must be able to be created by an Authenticated User using a hidden URL.
-* Sponsors must be able to be edited by GovHack Management Team.
-* Sponsors must be able to be edited by Region Directors.
-* Sponsors must be able to be edited by Sponsorship Director.
-* Sponsors must be able to be edited by Sponsor Contacts.
-* Sponsors must be able to be approved for publication by GovHack Management Team.
-* Sponsors must be able to be approved for publication by Sponsorship Director.
-* Sponsors must have a name.
-* Sponsors must have a logo.
-* Sponsors must be able to be assigned Sponsor Contacts.
-* Sponsors must have a description.
-* Sponsors must have a URL.
+- [ ] Sponsors must be able to be created by GovHack Management Team.
+- [ ] Sponsors must be able to be created by Region Directors.
+- [ ] Sponsors must be able to be created by Sponsorship Director.
+* Sponsors must be able to be created by an Authenticated User using a hidden URL. :question: @Cruion Could you explain this one to me?
+- [ ] Sponsors must be able to be edited by GovHack Management Team.
+- [ ] Sponsors must be able to be edited by Region Directors.
+- [ ] Sponsors must be able to be edited by Sponsorship Director.
+- [ ] Sponsors must be able to be edited by Sponsor Contacts.
+- [ ] Sponsors must be able to be approved for publication by GovHack Management Team.
+- [ ] Sponsors must be able to be approved for publication by Sponsorship Director.
+- [ ] Sponsors must have a name.
+- [ ] Sponsors must have a logo.
+- [ ] Sponsors must be able to be assigned Sponsor Contacts.
+- [ ] Sponsors must have a description.
+- [ ] Sponsors must have a URL.
 
 ## Datasets
 
@@ -246,35 +244,35 @@ Regions
 
 ## State Events (Connections / Awards)
 
-* State Events must be able to be created by GovHack Management Team.
-* State Events must be able to be created by Region Directors.
-* State Events must be able to be created by Region Support.
-* State Events must be able to be edited by GovHack Management Team.
-* State Events must be able to be edited by Region Directors.
-* State Events must be able to be edited by Region Support.
-* State Events must have a name. Required.
-* State Events must have a Region.
-* State Events must have a date.
-* State Events must have an address.
-* State Events must have accessibility information.
-* State Events must have youth support information.
-* State Events must have a capacity limit.
-* State Events must have parking information.
-* State Events must have public transport information.
-* State Events must have hours of operation information and timezone
-* State Events must have catering information.
-* State Events must have geographical (Lat/Long) information.
-* State Events must have a registration setting. Required.
+- [ ] State Events must be able to be created by GovHack Management Team.
+- [ ] State Events must be able to be created by Region Directors.
+- [ ] State Events must be able to be created by Region Support.
+- [ ] State Events must be able to be edited by GovHack Management Team.
+- [ ] State Events must be able to be edited by Region Directors.
+- [ ] State Events must be able to be edited by Region Support.
+- [ ] State Events must have a name. Required.
+- [ ] State Events must have a Region.
+- [ ] State Events must have a date.
+- [ ] State Events must have an address.
+- [ ] State Events must have accessibility information.
+- [ ] State Events must have youth support information.
+- [ ] State Events must have a capacity limit.
+- [ ] State Events must have parking information.
+- [ ] State Events must have public transport information.
+- [ ] State Events must have hours of operation information and timezone
+- [ ] State Events must have catering information.
+- [ ] State Events must have geographical (Lat/Long) information.
+- [ ] State Events must have a registration setting. Required.
    * Open
    * Open and Invitations
    * Invitations Only
 
-* Accounts with edit permissions must be able to view registered attending accounts.
-* Accounts with edit permissions must be able to contact registered attending accounts.
+- [ ] Accounts with edit permissions must be able to view registered attending accounts.
+- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
 * Accounts with edit permissions must be able to invite accounts.
-* Accounts with edit permissions must be able to add attendees without accounts.
+- [ ] Accounts with edit permissions must be able to add attendees without accounts.
 
-* Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
+* Accounts must not be able to be registered to attend if the attendees is at capacity. Instead they will be waitlisted.
 
 ## National Events (Red Carpet Awards)
 
