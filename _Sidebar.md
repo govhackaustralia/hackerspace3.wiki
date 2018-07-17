@@ -9,10 +9,6 @@
 - [Model Design and Policies](Models)
 - [View Design and Policies](Views)
 
-## Policy Documents
-
-- [CRUD Permissions](CRUD-Permissions)
-
 ## Configuration Documents
 
 - [Constants](Constants)

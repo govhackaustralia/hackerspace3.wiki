@@ -40,7 +40,7 @@ t-shirt_size            |  values     | S, M, L, etc
 
 ### Associations
 
-- One User can have many Assignments
+- One User can have many Assignments as Entityable
 - One User can have many ProfilePics
 - One User can have many SocialMediaHandles
 - One User can have many Feedbacks
@@ -69,6 +69,17 @@ This will be implemented with Omniauth.
 ##### Future
 
 Using Omniauth this can easily be extended to include other providers.
+
+#### PictureOrder
+
+- [ ] Deadline - Stage 1
+
+If none is specified, a User's ProfilePic should be chosen in the below order of
+priority.
+
+1. Google
+1. GovHack
+1. Gravatar
 
 ## Assignment
 
@@ -157,23 +168,20 @@ To store User profile picture source locations.
 Attribute  | Type
 -----------|-----
 id         | integer
+user_id    | integer
 source     | string
 url        | string
 
-+ timestamps
+### Validations
 
-### Policies
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+source                  |  values     | GovHack, Google, Gravitar
+user_id, source         |  unique     | true
 
-#### PictureOrder
+### Associations
 
-- [ ] Deadline - Stage 1
-
-If none is specified, a User's ProfilePic should be chosen in the below order of
-priority.
-
-1. Google
-1. GovHack
-1. Gravatar
+One ProfilePic will have only one User.
 
 ## SocialMediaHandles
 
@@ -188,6 +196,18 @@ user_id    | integer
 platform   | string
 handle     | string
 
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+source                  |  values     | Facebook, Twitter, GitHub
+user_id, platform       |  unique     | true
+preferred_name          |  max length | :question:
+
+### Associations
+
+One SocialMediaHandle will have only one User.
+
 ## Feedback
 
 - [ ] Deadline - Stage 1
@@ -201,6 +221,17 @@ id         | integer
 user_id    | integer
 question   | string
 answer     | text
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+question                |  max length | :question:
+answer                  |  max length | :question:
+
+### Associations
+
+One Feedback will have only one User.
 
 ## Competition
 
@@ -280,7 +311,7 @@ Sponsor      | Region Sponsor
 
 - One Region can have many child Regions.
 - One Region can have many Events.
-- One Region can have many Assignments.
+- One Region can have many Assignments as Assignable.
 
 ### Permissions
 
@@ -341,7 +372,29 @@ User         | Event Support     | Active, Inactive
 User         | VIP               | Waiting, Intending, Non-Attending
 User         | Attendee          | Waiting, Intending, Non-Attending
 
+### Associations
+
+- One Event can have many Assignments as Assignable.
+
 ### Permissions
+
+#### For Events of Type National
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |       |  
+Public User             |         |        |  :o:  |  
+
+#### For Events of Type State
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |       |  
+Region Directors        |   :o:   |   :o:  |       |  
+Region Support          |   :o:   |   :o:  |       |  
+Public User             |         |        |  :o:  |  
+
+#### For Events of Type Local
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -400,18 +453,20 @@ User         | Sponsor Contact   | Active, Inactive
 
 ### Permissions
 
+#### Approved Attribute
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |         | :o:    |       |  
+
+#### Remaining Attributes in Instance
+
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team | :o:     | :o:    |       |  
 Region Directors        | :o:     | :o:    |       |  
 Sponsorship Director    | :o:     | :o:    |       |  
 Sponsor Contact         |         | :o:    |       |  
-
-### Policies
-
-#### Sponsorship Publication
-
-Only GovHack Management Team can approve Sponsors for publication.
 
 ## Invitation
 
