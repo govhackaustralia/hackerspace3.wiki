@@ -107,7 +107,7 @@ Possible values include,
 
   - User
   - Sponsor
-  - TeamProject
+  - DataSet
 
 #### Assignable Type
 
@@ -143,7 +143,6 @@ Possible values include,
   - Chief Judge
   - Participant
   - VIP
-  - Attendee
   - Team Member
 
 #### Status
@@ -155,9 +154,10 @@ Possible values include,
    - active
    - inactive
    - captain
-   - attending
    - pending
+   - intending
    - not-attending
+   - attended
 
 ## ProfilePic
 
@@ -228,6 +228,10 @@ Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 question                |  max length | :question:
 answer                  |  max length | :question:
+
+:exclamation: @Cruion Does the current setup meet GovHack's needs?
+Consider breaking up into FeedbackText and FeedbackString responding to a
+particular Question?
 
 ### Associations
 
@@ -312,6 +316,8 @@ Sponsor      | Region Sponsor
 - One Region can have many child Regions.
 - One Region can have many Events.
 - One Region can have many Assignments as Assignable.
+- One Region can have many DataSets
+- One Region can have many Challenges
 
 ### Permissions
 
@@ -332,6 +338,7 @@ id                | integer
 region_id         | integer (not null)
 name              | string  (not null)
 type              | string
+registration_type | string
 email             | string
 twitter           | string
 address           | text
@@ -345,7 +352,6 @@ catering          | text
 lat               | float
 long              | float
 date              | date
-registration_type | string
 
 ### Future
 
@@ -358,6 +364,7 @@ Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 name                    | max length  | :question:
 type                    | values      | Local, State, National
+registration_type       | values      | Open, Open Invitation, Invitations Only
 email                   | validity    | VALID_EMAIL_REGEX
 twitter                 | max length  | :question:
 
@@ -370,7 +377,7 @@ User         | Region Support    | Active, Inactive
 User         | Event Hosts       | Active, Inactive
 User         | Event Support     | Active, Inactive
 User         | VIP               | Waiting, Intending, Non-Attending
-User         | Attendee          | Waiting, Intending, Non-Attending
+User         | Participant       | Waiting, Intending, Non-Attending
 
 ### Associations
 
@@ -380,10 +387,31 @@ User         | Attendee          | Waiting, Intending, Non-Attending
 
 #### For Events of Type National
 
+##### For the Instance
+
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team |   :o:   |   :o:  |       |  
 Public User             |         |        |  :o:  |  
+
+##### For the Instance's Assignments
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |  :o:  |  
+VIP                     |   :o:   |   :o:  |  :o:  |
+Participant             |   :o:   |   :o:  |  :o:  |
+
+:exclamation: Remember, can only update status, not title.
+
+:exclamation: Remember, VIP and Participant can only create when invite set to
+open or open invite.
+
+##### For the Instance's Invitations
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |        |  :o:  |  
 
 #### For Events of Type State
 
@@ -393,6 +421,29 @@ GovHack Management Team |   :o:   |   :o:  |       |
 Region Directors        |   :o:   |   :o:  |       |  
 Region Support          |   :o:   |   :o:  |       |  
 Public User             |         |        |  :o:  |  
+
+##### For the Instance's Assignments
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |  :o:  |  
+Region Directors        |   :o:   |   :o:  |  :o:  |  
+Region Support          |   :o:   |   :o:  |  :o:  |  
+VIP                     |   :o:   |   :o:  |  :o:  |
+Participant             |   :o:   |   :o:  |  :o:  |
+
+:exclamation: Remember, can only update status, not title.
+
+:exclamation: Remember, VIP and Participant can only create when invite set to
+open or open invite.
+
+##### For the Instance's Invitations
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |        |  :o:  |  
+Region Directors        |   :o:   |        |  :o:  |  
+Region Support          |   :o:   |        |  :o:  |  
 
 #### For Events of Type Local
 
@@ -405,6 +456,33 @@ Event Hosts             |         |   :o:  |       |
 Event Support           |         |   :o:  |       |  
 Public User             |         |        |  :o:  |  
 
+##### For the Instance's Assignments
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |  :o:  |  
+Region Directors        |   :o:   |   :o:  |  :o:  |  
+Region Support          |   :o:   |   :o:  |  :o:  |
+Event Hosts             |   :o:   |   :o:  |  :o:  |
+Event Support           |   :o:   |   :o:  |  :o:  |
+VIP                     |   :o:   |   :o:  |  :o:  |
+Participant             |   :o:   |   :o:  |  :o:  |   
+
+:exclamation: Remember, can only update status, not title.
+
+:exclamation: Remember, VIP and Participant can only create when invite set to
+open or open invite.
+
+##### For the Instance's Invitations
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |        |  :o:  |  
+Region Directors        |   :o:   |        |  :o:  |  
+Region Support          |   :o:   |        |  :o:  |  
+Event Hosts             |   :o:   |        |  :o:  |
+Event Support           |   :o:   |        |  :o:  |
+
 ### Policies
 
 #### Waitlist
@@ -415,9 +493,9 @@ Attendees will be counted based on when they changed their status to
 The number of Intendings will be counted and those who fall outside of the
 capacity count of the venue will be put on the waitlist.
 
-:exclamation: For this reason, it is very important that a User not have their
-title changed from VIP to Attendee as this would potentially push a previously
-accepted attendee into the waitlist.
+:exclamation: For this reason, it is very important that a User's Assignment's
+title not be changed from anything to Participant as this would potentially push
+ a previously accepted and notified participant into the waitlist.
 
 ## Sponsor
 
@@ -431,7 +509,7 @@ Attribute        | Type
 id               | integer
 name             | string
 logo             | string
-approved         | boolean
+approved         | boolean (default: false)
 description      | text
 url              | url
 
@@ -474,9 +552,209 @@ Attribute     | Type
 --------------|---------
 id            | integer
 issuer_id     | integer
-intention_id  | integer
+assignment_id | integer
+status        | string
 email         | text
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+email                   | max length  | :question:
+status                  | values      | sent, pending
+
+:exclamation: Can discuss the Policies around sending e-mails.
+
+### Associations
+
+- One Invitation has only one Assignment.
 
 ## FlightOption
 
 ## PromoCode
+
+## TeamProject
+
+To store all information concerning a team and corresponding project.
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+title            | string (none null)
+thumbnail        | string
+high_res_img     | string
+description      | text
+data_story       | text
+event_id         | integer
+source_code_url  | string
+video_url        | string
+homepage_url     | string
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+title                   | max length  | :question:
+description             | max length  | :question:
+data_story              | max length  | :question:
+source_code_url         | max length  | :question:
+video_url               | max length  | :question:
+homepage_url            | max length  | :question:
+
+#### Possible Assignments To
+
+Entity       | Title             | Possible Statuses
+-------------|-------------------|----------------
+User         | Member            | Captain, Nominated, Active, Non-active
+DataSet      | Project DataSet   | Primary, Secondary
+
+### Associations
+
+- One TeamProject has many Assignments.
+
+### Permissions
+
+#### For the Instance and its Corresponding Submission Instances
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |         |        |       |  :o:
+Member                  | :o:     | :o:    |       |  :o:
+Public User             |         |        |  :o:  |
+
+## Submission
+
+To store a record of a TeamProject entry into a Challenge at a particular
+Checkpoint.
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+team_project_id  | integer
+challenge_id     | integer
+checkpoint_id    | integer
+justification    | text
+eligible         | boolean (default: false)
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+justification           | max length  | :question:
+
+### Associations
+
+- One Submission has only one TeamProject
+- One Submission has only one Challenge
+- One Submission has only one Checkpoint
+
+## Challenge
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+region_id        | integer
+name             | string
+short_desc       | text
+long_desc        | text
+eligibility      | text
+img_url          | string
+video_url        | string
+data_set_url     | string
+approved         | boolean (default: false)
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+name                    | max length  | :question:
+short_desc              | max length  | :question:
+long_desc               | max length  | :question:
+eligibility             | max length  | :question:
+img_url                 | max length  | :question:
+video_url               | max length  | :question:
+data_set_url            | max length  | :question:
+
+#### Possible Assignments To
+
+Entity       | Title             | Possible Statuses
+-------------|-------------------|----------------
+User         | Judge, Judge      | Chief, Accepted, Declined
+
+### Associations
+
+- One Challenge has only one Region
+- One Challenge can have many Assignments
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    |       |  
+Region Directors        | :o:     | :o:    |       |  
+Competition Director    | :o:     | :o:    |       |
+Public User             |         |        | :o:   |
+
+## DataSet
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+region_id        | integer
+name             | string
+url              | string
+description      | text
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+name                    | max length  | :question:
+url                     | max length  | :question:
+description             | max length  | :question:
+
+### Associations
+
+One DataSet has only one Region
+One DataSet can have many Assignments an Entityable.
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    |       |  
+Region Directors        | :o:     | :o:    |       |  
+Region Support          | :o:     | :o:    |       |
+Sponsor Contacts        | :o:     | :o:    |       |
+Public User             |         |        | :o:   |
+
+## Criteria
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+[criteria]       | [multiple]
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    |       |   
+Competition Director    | :o:     | :o:    |       |
+Chief Judge             | :o:     | :o:    |       |
+
+## Judgement
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+submission_id    | integer
+assignment_id    | integer
+criteria_id      | integer
+score            | integer
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+score                   | range       | 1-10
