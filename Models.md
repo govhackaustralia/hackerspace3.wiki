@@ -734,6 +734,13 @@ Attribute        | Type
 -----------------|---------
 id               | integer
 [criteria]       | [multiple]
+category         | string
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+category                | values      | people's choice, competition
 
 ### Permissions
 
