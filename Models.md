@@ -21,13 +21,36 @@ challenge_sponsor_contact_enter   | boolean (default: false)
 my_project_sponsor_contact        | boolean (default: false)
 me_govhack_contact                | boolean (default: false)
 t-shirt_size                      | string
+[devise_attributes]               | [multiple]
+[omniauth_attributes]             | [multiple]
 [banking_details]                 | [multiple]
 [flight_preferences]              | [multiple]
 [room_share_preferences]          | [multiple]
 
-+ Devise Attributes
-+ Onmiauth Attributes
-+ Timestamps
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+full_name               |  max length | :question:
+preferred_name          |  max length | :question:
+email                   |  validity   | VALID_EMAIL_REGEX
+profile_pic_source      |  values     | GovHack, Google, Gravitar
+dietary_requirements    |  max length | :question:
+t-shirt_size            |  values     | S, M, L, etc
+
+### Associations
+
+- One User can have many Assignments
+- One User can have many ProfilePics
+- One User can have many SocialMediaHandles
+- One User can have many Feedbacks
+
+#### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+Authenticated User      |   :o:   |   :o:  |   :o: |  :o:
+GovHack Management Team |   :o:   |   :o:  |   :o: |  :o:
 
 ### Policies
 
@@ -63,7 +86,7 @@ assignable_id     | integer
 title             | string
 status            | string
 
-### Description of Attributes and Values
+### Validations
 
 #### Entityable Type
 
@@ -109,8 +132,8 @@ Possible values include,
   - Chief Judge
   - Participant
   - VIP
+  - Attendee
   - Team Member
-  - Team Captain
 
 #### Status
 
@@ -124,35 +147,6 @@ Possible values include,
    - attending
    - pending
    - not-attending
-
-A full list of these combinations appear below.
-
-- Competition
-  - GovHack Management Team
-  - Competition Sponsor
-  - Competition Director
-- Sponsor
-  - Sponsorship Director
-  - Sponsor Contact
-- Region
-  - Region Directors
-  - Region Support
-  - Region Sponsor
-  - Sponsor
-- Event
-  - Event Hosts
-  - Event Support
-  - Event Sponsor
-  - Participant
-  - VIP
-- Challenge
-  - Challenge Sponsor
-  - Judge
-- TeamProject
-  - Team Captain
-  - Team Member
-- Submission
-  - Team
 
 ## ProfilePic
 
@@ -185,7 +179,7 @@ priority.
 
 - [ ] Deadline - Stage 1
 
-To record the social media handles of registerd users.
+To record the social media handles of registered users.
 
 Attribute  | Type
 -----------|-----
@@ -218,12 +212,43 @@ id         | integer
 start_time | datetime
 end_time   | datetime
 
+### Validations
+
+#### Only One Competition at a Time
+
+Because Regions persist beyond a Competition; and because Challenges and Events
+belong to a Region; the only way to find out if an Event or a Challenge falls
+within a Competition is to compare the dates. For this reason, no two
+Competitions should cross over in time.
+
+### Associations
+
+- One Competition can have many Checkpoints
+
+#### Possible Assignments To
+
+Entity       | Title             
+-------------|-------------------
+User         | GovHack Management Team
+User         | Competition Director
+User         | GovHack Volunteers
+User         | Sponsorship Director
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |         |   :o:  |       |  
+Competition Director    |         |   :o:  |       |  
+Public User             |         |        |  :o:  |  
+
 ## Checkpoint
 
-Attribute  | Type
------------|-----
-id         | integer
-end_time   | datetime
+Attribute      | Type
+---------------|-----
+id             | integer
+competition_id | integer
+end_time       | datetime
 
 ## Region
 
@@ -236,7 +261,12 @@ name            | string
 parent_id       | integer
 offset          | float
 
-### Associations
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+name                    | max length  | :question:
+offset                  | values      | :question:
 
 #### Possible Assignments To
 
@@ -246,12 +276,18 @@ User         | Region Director
 User         | Region Support
 Sponsor      | Region Sponsor
 
-#### Permissions
+### Associations
+
+- One Region can have many child Regions.
+- One Region can have many Events.
+- One Region can have many Assignments.
+
+### Permissions
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
-GovHack Management Team |   :x:   |   :x:  |       |  
-Public User             |         |        |  :x:  |  
+GovHack Management Team |   :o:   |   :o:  |       |  
+Public User             |         |        |  :o:  |  
 
 ## Event
 
@@ -264,6 +300,7 @@ Attribute         | Type
 id                | integer
 region_id         | integer (not null)
 name              | string  (not null)
+type              | string
 email             | string
 twitter           | string
 address           | text
@@ -284,6 +321,51 @@ registration_type | string
 Twitter can be moved into SocialMediaHandles this will allow events to
 incorporate other platforms.
 
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+name                    | max length  | :question:
+type                    | values      | Local, State, National
+email                   | validity    | VALID_EMAIL_REGEX
+twitter                 | max length  | :question:
+
+#### Possible Assignments To
+
+Entity       | Title             | Possible Statuses
+-------------|-------------------|----------------
+User         | Region Director   | Active, Inactive
+User         | Region Support    | Active, Inactive
+User         | Event Hosts       | Active, Inactive
+User         | Event Support     | Active, Inactive
+User         | VIP               | Waiting, Intending, Non-Attending
+User         | Attendee          | Waiting, Intending, Non-Attending
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |       |  
+Region Directors        |   :o:   |   :o:  |       |  
+Region Support          |   :o:   |   :o:  |       |  
+Event Hosts             |         |   :o:  |       |  
+Event Support           |         |   :o:  |       |  
+Public User             |         |        |  :o:  |  
+
+### Policies
+
+#### Waitlist
+
+Attendees will be counted based on when they changed their status to
+'Intending'.
+
+The number of Intendings will be counted and those who fall outside of the
+capacity count of the venue will be put on the waitlist.
+
+:exclamation: For this reason, it is very important that a User not have their
+title changed from VIP to Attendee as this would potentially push a previously
+accepted attendee into the waitlist.
+
 ## Sponsor
 
 - [ ] Deadline - Stage 1
@@ -299,6 +381,37 @@ logo             | string
 approved         | boolean
 description      | text
 url              | url
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+name                    | max length  | :question:
+
+#### Possible Assignments To
+
+Entity       | Title             | Possible Statuses
+-------------|-------------------|----------------
+User         | Sponsor Contact   | Active, Inactive
+
+### Associations
+
+- One Sponsor can have many Assignments as both Entityable and Assignable.
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    |       |  
+Region Directors        | :o:     | :o:    |       |  
+Sponsorship Director    | :o:     | :o:    |       |  
+Sponsor Contact         |         | :o:    |       |  
+
+### Policies
+
+#### Sponsorship Publication
+
+Only GovHack Management Team can approve Sponsors for publication.
 
 ## Invitation
 
