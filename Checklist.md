@@ -128,6 +128,7 @@ Note regarding must in following: the system must allow it however unless requir
 * Projects must be able to be updated by any member of the team.
 * Projects must be able to be updated until the competition closes.
 * Projects must store all history of updates.
+**@Cruion what updates to what aspects of the project exactly?**
 * Projects must store all edit times.
 * Projects must store all accounts that edit the project.
 
@@ -143,6 +144,10 @@ Note regarding must in following: the system must allow it however unless requir
 * Provisional team members must accept being part of the team before they are added to the team and able to edit the project.
 * Team members must be able to remove themselves from a team.
 * Teams must be able to nominate one member of the team as Team Captain. Required.
+**@Cruion so we want a voting system? or is it enough to say memberA created the
+group so memberA is automatically the captain, memberA nominates memberB to be
+the captain, memberB accepts so now memberB is the captan, is this ok?**
+
 * Details of the team members are pulled from their user account.
 
 ## Regions
@@ -213,7 +218,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [ ] Sponsors must be able to be created by GovHack Management Team.
 - [ ] Sponsors must be able to be created by Region Directors.
 - [ ] Sponsors must be able to be created by Sponsorship Director.
-* Sponsors must be able to be created by an Authenticated User using a hidden URL. :question: @Cruion Could you explain this one to me?
+* Sponsors must be able to be created by an Authenticated User using a hidden URL. :question: **@Cruion Could you explain this one to me?**
 - [ ] Sponsors must be able to be edited by GovHack Management Team.
 - [ ] Sponsors must be able to be edited by Region Directors.
 - [ ] Sponsors must be able to be edited by Sponsorship Director.
