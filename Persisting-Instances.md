@@ -12,7 +12,7 @@ competitions.
 
 ## Instances Not Persisting Beyond a Competition
 
-- Sponsorship
+- Assignment
 - Event
 - TeamProject
 - Challenge
