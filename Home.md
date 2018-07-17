@@ -17,3 +17,7 @@ specifications, design documents for the GovHack Hackerspace.
 ## Policy Documents
 
 - [CRUD Permissions](CRUD-Permissions)
+
+## Configuration Documents
+
+- [Constants](Constants)
