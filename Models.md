@@ -38,19 +38,54 @@ profile_pic_source      |  values     | GovHack, Google, Gravitar
 dietary_requirements    |  max length | :question:
 t-shirt_size            |  values     | S, M, L, etc
 
+#### One Assignment Instance per Assignable Instance
+
+A User may not have multiple assignments to the same assignable instance.
+
 ### Associations
 
-- One User can have many Assignments as Entityable
 - One User can have many ProfilePics
 - One User can have many SocialMediaHandles
 - One User can have many Feedbacks
+- One User can have many Assignments as Entityable
+  - To Competition
+    - as GovHack Management Team
+    - as a Competition Director
+    - as a Sponsorship Director
+    - as a Chief Judge
+    - as a GovHack Volunteer
+    - as a VIP
+    - as a Participant
+  - To Region
+    - as a Region Director
+    - as a Region Support
+  - To Event
+    - as an Event Host
+    - as an Event Support
+  - To TeamProject
+    - as a Team Member
+  - To Sponsor
+    - as a Sponsor Contact
+  - To Challenge
+    - as a Judge
 
 #### Permissions
 
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-Authenticated User      |   :o:   |   :o:  |   :o: |  :o:
+#### Specific Attributes - Information Request Booleans
+
+Title                   | Scope | Create  | Update | Read  | Destroy  
+------------------------|-------|---------|--------|-------|---------
+GovHack Management Team |  all  |   n/a   |   :o:  |   :o: |   n/a
+
+#### Rest of Instance
+
+Title                   | Create  | Update | Read  | Destroy  
+------------------------|---------|--------|-------|---------
+(Authenticated User)    |   :o:   |   :o:  |   :o: |  :o:
 GovHack Management Team |   :o:   |   :o:  |   :o: |  :o:
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
 
 ### Policies
 
@@ -121,7 +156,6 @@ Possible values include,
   - Event
   - Challenge
   - TeamProject
-  - Submission
 
 #### Title
 
@@ -131,19 +165,19 @@ set privileges.
 Possible values include,
 
   - GovHack Management Team
+  - Competition Director
   - Region Directors
   - Region Support
   - Event Hosts
   - Event Support
+  - GovHack Volunteers
   - Sponsorship Director
   - Sponsor Contact
-  - GovHack Volunteers
-  - Judges
-  - Competition Director
   - Chief Judge
-  - Participant
+  - Judge
   - VIP
   - Team Member
+  - Participant
 
 #### Status
 
@@ -182,6 +216,11 @@ user_id, source         |  unique     | true
 ### Associations
 
 One ProfilePic will have only one User.
+  - Dependant Destroy
+
+#### Permissions
+
+System Managed
 
 ## SocialMediaHandles
 
@@ -207,6 +246,11 @@ preferred_name          |  max length | :question:
 ### Associations
 
 One SocialMediaHandle will have only one User.
+  - Dependant Destroy
+
+#### Permissions
+
+System Managed
 
 ## Feedback
 
@@ -237,9 +281,20 @@ particular Question?
 
 One Feedback will have only one User.
 
+:question: What is the policy around retaining or not retaining a User's
+feedback once a user has been destroy?
+
+#### Permissions
+
+System Managed
+
 ## Competition
 
 - [ ] Deadline - Stage 1
+
+To store information pertaining to a competition and act as record of
+steak holder participation by serving as a point of assignment that can be read
+on the whole platform.
 
 Attribute  | Type
 -----------|-----
@@ -258,6 +313,7 @@ Competitions should cross over in time.
 
 ### Associations
 
+- One Competition can have many assignments as Assignable.
 - One Competition can have many Checkpoints
 
 #### Possible Assignments To
@@ -266,28 +322,87 @@ Entity       | Title
 -------------|-------------------
 User         | GovHack Management Team
 User         | Competition Director
-User         | GovHack Volunteers
 User         | Sponsorship Director
+User         | Chief Judge
+User         | VIP
+User         | GovHack Volunteer
+User         | Participant
 
 ### Permissions
 
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |         |   :o:  |       |  
-Competition Director    |         |   :o:  |       |  
-Public User             |         |        |  :o:  |  
+#### For the Competition Instance
+
+Title                   | Create | Update | Read  | Destroy
+------------------------|--------|--------|-------|--------
+(Admin)                 |  :o:   |        |       |  
+GovHack Management Team |        |   :o:  |       |  
+Competition Director    |        |   :o:  |       |  
+(Public User)           |        |        |  :o:  |  
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
+
+#### For the Checkpoint Instances Belonging to the Competition Instance
+
+Title                   | Create | Update | Read  | Destroy
+------------------------|--------|--------|-------|--------
+GovHack Management Team |  :o:   |   :o:  |       |  
+Competition Director    |  :o:   |   :o:  |       |  
+(Public User)           |        |        |  :o:  |  
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
+
+#### For Assignments to the Instance as GovHack Management Team
+
+Title                   | Create | Update | Read  | Destroy
+------------------------|--------|--------|-------|--------
+(Admin)                 |   :o:  |   :o:  |  :o:  |  
+GovHack Management Team |   :o:  |   :o:  |  :o:  |   
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
+
+#### For Assignments to the Competition Instance as Competition Director AND
+#### For Assignments to the Competition Instance as Sponsorship Director AND
+#### For Assignments to the Competition Instance as Chief Judge AND
+#### For Assignments to the Competition Instance as VIP AND
+#### For Assignments to the Competition Instance as GovHack Volunteer AND
+#### For Assignments to the Competition Instance as Participant
+
+Title                   | Create | Update | Read  | Destroy
+------------------------|--------|--------|-------|--------
+GovHack Management Team |   :o:  |   :o:  |  :o:  |  
+
+:grey_exclamation: If someone is signing up for the first time and does not have
+a shell account they will be assigned to the current Competition as a
+Participant.
 
 ## Checkpoint
 
+To store information on the deadlines for Competiton Challenges.
+
 Attribute      | Type
----------------|-----
+---------------|---------
 id             | integer
 competition_id | integer
 end_time       | datetime
 
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+name                    | validity    | DateTime
+
+### Associations
+
+- One Checkpoint can have only one Competition
+
 ## Region
 
 - [ ] Deadline - Stage 1
+
+To record the region
 
 Attribute       | Type
 ----------------|---------
@@ -299,9 +414,10 @@ offset          | float
 ### Validations
 
 Attribute               | Constraint  | Value
-------------------------|-------------|----------
-name                    | max length  | :question:
-offset                  | values      | :question:
+------------------------|------------------------|----------
+name                    | max length or values?  | :question: eg QLD, NSW? Both?
+name                    | uniqueness             | true
+offset                  | values                 | :question:
 
 #### Possible Assignments To
 
@@ -313,18 +429,42 @@ Sponsor      | Region Sponsor
 
 ### Associations
 
+- One Region can have many Assignments as Assignable.
 - One Region can have many child Regions.
 - One Region can have many Events.
-- One Region can have many Assignments as Assignable.
 - One Region can have many DataSets
 - One Region can have many Challenges
 
 ### Permissions
 
+#### For the Region Instance AND
+#### For Assignments to the Region Instance as Region Director AND
+#### For Assignments to the Region Instance as Region Support AND
+#### For Assignments to the Region Instance as Region Sponsor AND
+
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team |   :o:   |   :o:  |       |  
-Public User             |         |        |  :o:  |  
+(Public User)           |         |        |  :o:  |  
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
+
+### For the Challenge Instances Belonging to the Region Instance
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |       |  
+Competition Director    |   :o:   |   :o:  |       |  
+Region Director         |   :o:   |   :o:  |       |  
+(Public User)           |         |        |  :o:  |
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
+
+### For the Event Instances Marked at Local Belonging to the Region Instance
+
+
 
 ## Event
 
@@ -367,6 +507,9 @@ type                    | values      | Local, State, National
 registration_type       | values      | Open, Open Invitation, Invitations Only
 email                   | validity    | VALID_EMAIL_REGEX
 twitter                 | max length  | :question:
+
+:question: @Cruion What is a more accurate name for what is designated in the
+spec as 'Event Location'? 'Local Event'? 'Competition Event'?
 
 #### Possible Assignments To
 
@@ -679,21 +822,12 @@ data_set_url            | max length  | :question:
 
 Entity       | Title             | Possible Statuses
 -------------|-------------------|----------------
-User         | Judge, Judge      | Chief, Accepted, Declined
+User         | Judge             | active, non-active
 
 ### Associations
 
-- One Challenge has only one Region
-- One Challenge can have many Assignments
-
-### Permissions
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team | :o:     | :o:    |       |  
-Region Directors        | :o:     | :o:    |       |  
-Competition Director    | :o:     | :o:    |       |
-Public User             |         |        | :o:   |
+- One Challenge has only one Region.
+- One Challenge can have many Assignments as assignable.
 
 ## DataSet
 
@@ -765,3 +899,10 @@ score            | integer
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 score                   | range       | 1-10
+
+### Associations
+
+- One Judgement has only one Submission Instance.
+- One Judgement has only one Assignment Instance.
+  - This will be the Judges Assignment to the ßChallenge.
+- One Judgement has only one Criteria Instance.
