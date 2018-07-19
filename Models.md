@@ -8,7 +8,7 @@ Model designs, including...
 - Possible Assignments
 - Permissions
 
-:grey_exclamation: Note on Permissions, parenthesis around a title means it sits outside the Assignment permissions framework.
+:grey_exclamation: Note on Permissions: parenthesis around a title means it sits outside the Assignment permissions framework.
 
 ## User
 
@@ -171,7 +171,7 @@ end_time                | validity    | DateTime
 - One Competition can have many Checkpoints
 - One Competition can have many Criteria
 
-#### Possible Assignments to a Competition Instance
+#### Possible Assignments
 
 - GovHack Management Team    
 - Competition Director       
@@ -291,7 +291,7 @@ time_zone               | values                 | [Australian Time Zones]
 - One Region can have many Challenges.
 - One Region can have many Sponsorships.
 
-#### Possible Assignments To
+#### Possible Assignments
 
 - Region Director
 - Region Support
@@ -359,7 +359,7 @@ Event Hosts             |         |   :o:  |       |
 Event Support           |         |   :o:  |       |  
 (Public User)           |         |        |  :o:  |  
 
-### For Dataset Instances Belonging to the Region Instance
+#### For Dataset Instances Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -423,7 +423,7 @@ catering                | max length  | MAX_TEXT_LENGTH
 - One Event can have only one Region.
 - One Event can have only one Competition.
 
-#### Possible Assignments To
+#### Possible Assignments
 
 - Event Hosts
 - Event Support
@@ -524,6 +524,7 @@ status        | string
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 status                  | values      | Intending, Non-attending, Attended
+date_notified           | DateTime    | true
 
 ### Associations
 
@@ -573,8 +574,11 @@ url              | string
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 name                    | max length  | MAX_FULL_NAME_LENGTH
+logo                    | max length  | MAX_URL_LENGTH
+description             | max length  | MAX_TEXT_LENGTH
+url                     | max length  | MAX_URL_LENGTH
 
-#### Possible Assignments To
+#### Possible Assignments
 
 - Sponsor Contact   
 
@@ -640,6 +644,8 @@ homepage_url     | string
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 title                   | max length  | MAX_STRING_LENGTH
+thumbnail               | max length  | MAX_URL_LENGTH
+high_res_img            | max length  | MAX_URL_LENGTH
 description             | max length  | MAX_TEXT_LENGTH
 data_story              | max length  | MAX_TEXT_LENGTH
 source_code_url         | max length  | MAX_URL_LENGTH
@@ -652,7 +658,7 @@ homepage_url            | max length  | MAX_URL_LENGTH
 - One TeamProject has many Submissions.
 - One TeamProject has many TeamProjectDatasets.
 
-#### Possible Assignments To
+#### Possible Assignments
 
 - Team Captain
 - Team Member
@@ -747,7 +753,7 @@ data_set_url            | max length  | MAX_URL_LENGTH
 - One Challenge has only one Region.
 - One Challenge can have many Assignments as assignable.
 
-#### Possible Assignments To
+#### Possible Assignments
 
 - Judge
 
