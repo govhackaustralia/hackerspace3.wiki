@@ -1,5 +1,15 @@
 # Models
 
+Model designs, including...
+
+- DB Schema
+- Validations
+- Associations
+- Possible Assignments
+- Permissions
+
+:grey_exclamation: Note on Permissions, parenthesis around a title means it sits outside the Assignment permissions framework.
+
 ## User
 
 - [ ] Deadline - Stage 1
@@ -33,12 +43,12 @@ me_govhack_contact                | boolean (default: false)
 ### Validations
 
 Attribute               | Constraint  | Value
-------------------------|-------------|----------
-full_name               |  max length | :question:
-preferred_name          |  max length | :question:
+------------------------|-------------|----------------------------
+full_name               |  max length | MAX_FULL_NAME_LENGTH
+preferred_name          |  max length | MAX_FULL_NAME_LENGTH
 email                   |  validity   | VALID_EMAIL_REGEX
 preferred_img           |  values     | GovHack, Google, Gravitar
-dietary_requirements    |  max length | :question:
+dietary_requirements    |  max length | MAX_TEXT_LENGTH
 t-shirt_size            |  values     | S, M, L, etc
 user_id, entity instance|  unique     | true
 
@@ -70,23 +80,17 @@ Challenge        | Judge
 
 #### Permissions
 
-#### For User Instance Unauthenticated
+##### For Unauthenticated User Instance
 
 Title                   | Create  | Update | Read  | Destroy  
 ------------------------|---------|--------|-------|---------
 GovHack Management Team |   :o:   |   :o:  |   :o: |  :o:
 
-#### For User Instance Authenticated
+##### For Authenticated User Instance
 
 Title                   | Create  | Update | Read  | Destroy  
 ------------------------|---------|--------|-------|---------
 (Authenticated User)    |   :o:   |   :o:  |   :o: |  :o:
-
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignment Permissions Framework.
-
-:exclamation: @Cruion more of a discussion needed about notifications in the
-system and when people will need to provide more information.
 
 ## Assignment
 
@@ -104,9 +108,9 @@ title             | string
 
 ### Validations
 
-Attribute               | Constraint  | Value
-------------------------|-------------|----------
-title                   |  values     | [various]
+Attribute    | Constraint  | Value
+-------------|-------------|---------------------------------------------
+title        |  values     | (see Possible Assignments in the User Model)
 
 ### Associations
 
@@ -133,20 +137,12 @@ answer     | text
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-question                |  max length | :question:
-answer                  |  max length | :question:
-
-:exclamation: @Cruion Does the current setup meet GovHack's needs?
-Consider breaking up into FeedbackText and FeedbackString responding to a
-particular Question?
+question                |  max length | MAX_STRING_LENGTH
+answer                  |  max length | MAX_STRING_LENGTH
 
 ### Associations
 
 - One Feedback will have only one User.
-  - Dependant: Destroy
-
-:question: What is the policy around retaining or not retaining a User's
-feedback once a user has been destroy?
 
 ## Competition
 
@@ -159,8 +155,8 @@ on the whole platform.
 Attribute  | Type
 -----------|-----
 id         | integer
-start_time | datetime
-end_time   | datetime
+start_time | date-time
+end_time   | date-time
 
 ### Validations
 
@@ -173,6 +169,7 @@ end_time                | validity    | DateTime
 
 - One Competition can have many Assignments as assignable
 - One Competition can have many Checkpoints
+- One Competition can have many Criteria
 
 #### Possible Assignments to a Competition Instance
 
@@ -195,8 +192,7 @@ GovHack Management Team |        |   :o:  |       |
 Competition Director    |        |   :o:  |       |  
 (Public User)           |        |        |  :o:  |  
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
+
 
 #### For Assignments to the Instance as GovHack Management Team
 
@@ -205,8 +201,7 @@ Title                   | Create | Update | Read  | Destroy
 (Admin)                 |   :o:  |   :o:  |  :o:  |  
 GovHack Management Team |   :o:  |   :o:  |  :o:  |   
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
+
 
 #### For Assignments to the Competition Instance as Competition Director AND
 #### For Assignments to the Competition Instance as Sponsorship Director AND
@@ -225,8 +220,7 @@ Title                   | Create | Update | Read  | Destroy
 GovHack Management Team |   :o:  |   :o:  |  :o:  |  
 (Authenticated User)    |   :o:  |        |       |  
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
+
 
 #### For the Checkpoint Instances Belonging to the Competition Instance
 
@@ -236,8 +230,7 @@ GovHack Management Team |  :o:   |   :o:  |       |
 Competition Director    |  :o:   |   :o:  |       |  
 (Public User)           |        |        |  :o:  |  
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
+
 
 #### For Criteria Instances Belonging to the Competition Instance
 
@@ -255,7 +248,7 @@ Attribute      | Type
 ---------------|---------
 id             | integer
 competition_id | integer
-end_time       | datetime
+end_time       | date-time
 
 ### Validations
 
@@ -279,22 +272,22 @@ Attribute       | Type
 id              | integer
 name            | string
 parent_id       | integer
-offset          | float
+time_zone       | string
 
 ### Validations
 
-Attribute               | Constraint  | Value
+Attribute               | Constraint             | Value
 ------------------------|------------------------|----------
-name                    | max length or values?  | :question: eg QLD, NSW? Both?
+name                    | max length             | MAX_LOCATION_NAME_LENGTH
 name                    | uniqueness             | true
-offset                  | values                 | :question:
+time_zone               | values                 | [Australian Time Zones]
 
 ### Associations
 
 - One Region can have many Assignments as Assignable.
 - One Region can have many child Regions.
 - One Region can have many Events.
-- One Region can have many DataSets.
+- One Region can have many Datasets.
 - One Region can have many Challenges.
 - One Region can have many Sponsorships.
 
@@ -314,18 +307,12 @@ Title                   | Create  | Update | Read  | Destroy
 GovHack Management Team |   :o:   |   :o:  |       |  
 (Public User)           |         |        |  :o:  |  
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
-
 #### For the Challenge Instances Belonging to the Region Instance (approval only)
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 Competition Director    |         |   :o:  |       |  
 (Public User)           |         |        |  :o:  |
-
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
 
 #### For the Challenge Instances Belonging to the Region Instance (remaining)
 
@@ -336,9 +323,6 @@ Competition Director    |   :o:   |   :o:  |       |
 Region Director         |   :o:   |   :o:  |       |  
 (Public User)           |         |        |  :o:  |
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
-
 #### For the ChallengeCriteria Instances Belonging to the Challenge Instance Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
@@ -348,18 +332,12 @@ Competition Director    |   :o:   |   :o:  |       |
 Region Director         |   :o:   |   :o:  |       |  
 (Public User)           |         |        |  :o:  |
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
-
 #### For the Event Instances Marked as National Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team |   :o:   |   :o:  |       |  
 (Public User)           |         |        |  :o:  |  
-
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
 
 #### For Event Instances Marked as State Belonging to the Region Instance
 
@@ -370,10 +348,7 @@ Region Directors        |   :o:   |   :o:  |       |
 Region Support          |   :o:   |   :o:  |       |  
 (Public User)           |         |        |  :o:  |  
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
-
-#### For Event Instances Marked as Local Belonging to the Region Instance
+#### For Event Instances Marked as Competition Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -384,10 +359,7 @@ Event Hosts             |         |   :o:  |       |
 Event Support           |         |   :o:  |       |  
 (Public User)           |         |        |  :o:  |  
 
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
-
-### For DataSet Instances Belonging to the Region Instance
+### For Dataset Instances Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -396,9 +368,6 @@ Region Directors        | :o:     | :o:    |       |
 Region Support          | :o:     | :o:    |       |
 Sponsor Contacts        | :o:     | :o:    |       |
 (Public User)           |         |        | :o:   |
-
-:grey_exclamation: Parenthesis around a title means it sits outside the
-Assignments Permissions framework.
 
 ## Event
 
@@ -417,6 +386,7 @@ registration_type | string
 email             | string
 twitter           | string
 address           | text
+promo_code        | string
 accessibility     | text
 youth_support     | text
 capacity          | integer
@@ -426,20 +396,26 @@ operation_hours   | text
 catering          | text
 lat               | float
 long              | float
-date              | date
+start_time        | date-time
+end_time          | date-time
 
 ### Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-name                    | max length  | :question:
-type                    | values      | Local, State, National
+name                    | max length  | MAX_LOCATION_NAME_LENGTH
+type                    | values      | Competition, State, National
 registration_type       | values      | Open, Open Invitation, Invitations Only
 email                   | validity    | VALID_EMAIL_REGEX
-twitter                 | max length  | :question:
-
-:question: @Cruion What is a more accurate name for what is designated in the
-spec as 'Event Location'? 'Local Event'? 'Competition Event'?
+twitter                 | max length  | MAX_TWITTER_LENGTH
+promo_code              | max length  | MAX_TWITTER_LENGTH
+accessibility           | max length  | MAX_TEXT_LENGTH
+youth_support           | max length  | MAX_TEXT_LENGTH
+capacity                | max length  | MAX_ATTENDANCE_CAPACITY
+parking                 | max length  | MAX_TEXT_LENGTH
+public_transport        | max length  | MAX_TEXT_LENGTH
+operation_hours         | max length  | MAX_TEXT_LENGTH
+catering                | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
@@ -500,7 +476,7 @@ GovHack Management Team |   :o:   |        |  :o:  |
 Region Directors        |   :o:   |        |  :o:  |  
 Region Support          |   :o:   |        |  :o:  |  
 
-#### For Local Event (Open and Open Invite) Instance's Attendance Instances
+#### For Competition Event (Open and Open Invite) Instance's Attendance Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -512,17 +488,17 @@ Event Support           |   :o:   |   :o:  |  :o:  |
 VIP                     |   :o:   |   :o:  |  :o:  |
 Participant             |   :o:   |   :o:  |  :o:  |   
 
-#### For Local Event (Invite Only) Instance's Attendance Instances
+#### For Competition Event (Invite Only) Instance's Attendance Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |        |  :o:  |  
-Region Directors        |   :o:   |        |  :o:  |  
-Region Support          |   :o:   |        |  :o:  |  
-Event Hosts             |   :o:   |        |  :o:  |
-Event Support           |   :o:   |        |  :o:  |
+GovHack Management Team |   :o:   |   :o:  |  :o:  |  
+Region Directors        |   :o:   |   :o:  |  :o:  |  
+Region Support          |   :o:   |   :o:  |  :o:  |
+Event Hosts             |   :o:   |   :o:  |  :o:  |
+Event Support           |   :o:   |   :o:  |  :o:  |
 
-#### For Local Event Instance's Invitation Instances
+#### For Competition Event Instance's Invitation Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -540,7 +516,7 @@ Attribute     | Type
 --------------|---------
 id            | integer
 assignment_id | integer
-date_notified | datetime
+date_notified | date-time
 status        | string
 
 ### Validations
@@ -555,13 +531,13 @@ status                  | values      | Intending, Non-attending, Attended
 
 ## Invitation
 
-A way to keep track of e-mail invites sent to a User of any type.
+A way to keep track of e-mail invites sent to a Competition Assignment.
 
 Attribute     | Type
 --------------|---------
 id            | integer
 issuer_id     | integer
-assignment_id | integer
+recipient_id  | integer
 status        | string
 email         | text
 
@@ -569,25 +545,20 @@ email         | text
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-email                   | max length  | :question:
+email                   | max length  | MAX_TEXT_LENGTH
 status                  | values      | sent, pending
-
-:exclamation: Can discuss the Policies around sending e-mails.
 
 ### Associations
 
-- One Invitation has only one Assignment.
-
-## FlightOption
-
-## PromoCode
+- One Invitation has only two Assignments.
+  - One as issuer.
+  - One as recipient
 
 ## Sponsor
 
 - [ ] Deadline - Stage 1
 
-To hold information on organisations sponsoring competition
-entities.
+To hold information on organisations sponsoring competition regions.
 
 Attribute        | Type
 -----------------|---------
@@ -601,7 +572,7 @@ url              | string
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-name                    | max length  | :question:
+name                    | max length  | MAX_FULL_NAME_LENGTH
 
 #### Possible Assignments To
 
@@ -639,6 +610,7 @@ Attribute     | Type
 id            | integer
 region_id     | integer
 sponsor_id    | integer
+approved      | boolean
 
 ### Associations
 
@@ -653,7 +625,7 @@ To store all information concerning a team and corresponding project.
 Attribute        | Type
 -----------------|---------
 id               | integer
-title            | string (none null)
+title            | string
 thumbnail        | string
 high_res_img     | string
 description      | text
@@ -667,17 +639,18 @@ homepage_url     | string
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-title                   | max length  | :question:
-description             | max length  | :question:
-data_story              | max length  | :question:
-source_code_url         | max length  | :question:
-video_url               | max length  | :question:
-homepage_url            | max length  | :question:
+title                   | max length  | MAX_STRING_LENGTH
+description             | max length  | MAX_TEXT_LENGTH
+data_story              | max length  | MAX_TEXT_LENGTH
+source_code_url         | max length  | MAX_URL_LENGTH
+video_url               | max length  | MAX_URL_LENGTH
+homepage_url            | max length  | MAX_URL_LENGTH
 
 ### Associations
 
 - One TeamProject has many Assignments as assignable.
 - One TeamProject has many Submissions.
+- One TeamProject has many TeamProjectDatasets.
 
 #### Possible Assignments To
 
@@ -686,13 +659,34 @@ homepage_url            | max length  | :question:
 
 ### Permissions
 
-#### For the TeamProject Instance and its Corresponding Submission Instances
+#### For the TeamProject Instance AND
+#### For the TeamProject Instance's Submission Instances AND
+#### For the TeamProject Instance's TeamProjectDataset Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 Team Captain            | :o:     | :o:    |       |
 Team Member             | :o:     | :o:    |       |
-Public User             |         |        |  :o:  |
+(Public User)           |         |        |  :o:  |
+
+## TeamProjectDataset
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+name             | string
+url              | string
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+title                   | max length  | MAX_STRING_LENGTH
+url                     | max length  | MAX_URL_LENGTH
+
+### Associations
+
+- One TeamProjectDataset has only one TeamProject
 
 ## Submission
 
@@ -712,7 +706,7 @@ eligible         | boolean
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-justification           | max length  | :question:
+justification           | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
@@ -740,13 +734,13 @@ approved         | boolean
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-name                    | max length  | :question:
-short_desc              | max length  | :question:
-long_desc               | max length  | :question:
-eligibility             | max length  | :question:
-img_url                 | max length  | :question:
-video_url               | max length  | :question:
-data_set_url            | max length  | :question:
+name                    | max length  | MAX_STRING_LENGTH
+short_desc              | max length  | MAX_TEXT_LENGTH
+long_desc               | max length  | MAX_TEXT_LENGTH
+eligibility             | max length  | MAX_TEXT_LENGTH
+img_url                 | max length  | MAX_URL_LENGTH
+video_url               | max length  | MAX_URL_LENGTH
+data_set_url            | max length  | MAX_URL_LENGTH
 
 ### Associations
 
@@ -770,14 +764,14 @@ description      | text
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-description             | max length  | :question:
+description             | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
 - One ChallengeCriteria can have only one Challenge.
 - One ChallengeCriteria can have only one Criteria.
 
-## DataSet
+## Dataset
 
 Attribute        | Type
 -----------------|---------
@@ -791,16 +785,13 @@ description      | text
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-name                    | max length  | :question:
-url                     | max length  | :question:
-description             | max length  | :question:
+name                    | max length  | MAX_STRING_LENGTH
+url                     | max length  | MAX_URL_LENGTH
+description             | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
-- One DataSet has only one Region
-- One DataSet can have...
-
-:question: @Cruion need to clarify once gain how the DataSets fit in,
+- One Dataset has only one Region
 
 ## Criteria
 
@@ -816,7 +807,7 @@ category         | string
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 category                | values      | people's choice, regional challenge
-description             | max length  | :question:
+description             | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
@@ -836,8 +827,8 @@ score                  | integer
 ### Validations
 
 Attribute               | Constraint  | Value
-------------------------|-------------|----------
-score                   | range       | 1-10
+------------------------|-------------|--------------------------
+score                   | range       | MIN_SCORE ... MAX_SCORE
 
 ### Associations
 
@@ -859,8 +850,8 @@ score            | integer
 ### Validations
 
 Attribute               | Constraint  | Value
-------------------------|-------------|----------
-score                   | range       | 1-10
+------------------------|-------------|--------------------------
+score                   | range       | MIN_SCORE ... MAX_SCORE
 
 ### Associations
 
