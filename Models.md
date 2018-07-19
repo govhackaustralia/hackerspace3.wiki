@@ -1,11 +1,10 @@
-# Model Design and Policies
+# Models
 
 ## User
 
 - [ ] Deadline - Stage 1
 
-To be implemented by the Devise Gem + other specified attributes required to
-meet specification.
+To manage all the information associated with an authenticated user.
 
 Attribute                         | Type
 ----------------------------------|--------------------------
@@ -240,6 +239,14 @@ Competition Director    |  :o:   |   :o:  |       |
 :grey_exclamation: Parenthesis around a title means it sits outside the
 Assignments Permissions framework.
 
+#### For Criteria Instances Belonging to the Competition Instance
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    |       |   
+Competition Director    | :o:     | :o:    |       |
+Chief Judge             | :o:     | :o:    |       |
+
 ## Checkpoint
 
 To store information on the deadlines for Competition Challenges.
@@ -310,7 +317,29 @@ GovHack Management Team |   :o:   |   :o:  |       |
 :grey_exclamation: Parenthesis around a title means it sits outside the
 Assignments Permissions framework.
 
-#### For the Challenge Instances Belonging to the Region Instance
+#### For the Challenge Instances Belonging to the Region Instance (approval only)
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+Competition Director    |         |   :o:  |       |  
+(Public User)           |         |        |  :o:  |
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
+
+#### For the Challenge Instances Belonging to the Region Instance (remaining)
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |       |  
+Competition Director    |   :o:   |   :o:  |       |  
+Region Director         |   :o:   |   :o:  |       |  
+(Public User)           |         |        |  :o:  |
+
+:grey_exclamation: Parenthesis around a title means it sits outside the
+Assignments Permissions framework.
+
+#### For the ChallengeCriteria Instances Belonging to the Challenge Instance Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -677,7 +706,7 @@ team_project_id  | integer
 challenge_id     | integer
 checkpoint_id    | integer
 justification    | text
-eligible         | boolean (default: false)
+eligible         | boolean
 
 ### Validations
 
@@ -705,7 +734,7 @@ eligibility      | text
 img_url          | string
 video_url        | string
 data_set_url     | string
-approved         | boolean (default: false)
+approved         | boolean
 
 ### Validations
 
@@ -727,6 +756,26 @@ data_set_url            | max length  | :question:
 #### Possible Assignments To
 
 - Judge
+
+## ChallengeCriteria
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+challenge_id     | integer
+criteria_id      | integer
+description      | text
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+description             | max length  | :question:
+
+### Associations
+
+- One ChallengeCriteria can have only one Challenge.
+- One ChallengeCriteria can have only one Criteria.
 
 ## DataSet
 
@@ -758,29 +807,51 @@ description             | max length  | :question:
 Attribute        | Type
 -----------------|---------
 id               | integer
-[criteria]       | [multiple]
+competition_id   | integer
+description      | text
 category         | string
 
 ### Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-category                | values      | people's choice, competition
+category                | values      | people's choice, regional challenge
+description             | max length  | :question:
 
-### Permissions
+### Associations
 
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team | :o:     | :o:    |       |   
-Competition Director    | :o:     | :o:    |       |
-Chief Judge             | :o:     | :o:    |       |
+- One Criteria instance can have only one Competition instance.
+- One Criteria instance can have many ChallengeCriteria instances.
 
-## Judgement
+## ChallengeJudgement
+
+Attribute              | Type
+-----------------------|---------
+id                     | integer
+submission_id          | integer
+assignment_id          | integer
+challenge_criteria_id  | integer
+score                  | integer
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+score                   | range       | 1-10
+
+### Associations
+
+- One ChallengeJudgement has only one Submission Instance.
+- One ChallengeJudgement has only one Assignment Instance.
+  - The Judge's Assignment to the Challenge
+- One ChallengeJudgement has only one ChallengeCriteria Instance.
+
+## PeoplesJudgement
 
 Attribute        | Type
 -----------------|---------
 id               | integer
-submission_id    | integer
+team_project_id  | integer
 assignment_id    | integer
 criteria_id      | integer
 score            | integer
@@ -793,8 +864,7 @@ score                   | range       | 1-10
 
 ### Associations
 
-- One Judgement has only one Submission Instance.
-- One Judgement has only one Assignment Instance.
-  - The Judge's Assignment to the Challenge OR
+- One PeoplesJudgement has only one TeamProject Instance.
+- One PeoplesJudgement has only one Assignment Instance.
   - The Participant's Assignment to the Competition.
 - One Judgement has only one Criteria Instance.
