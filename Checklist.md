@@ -144,10 +144,6 @@ Note regarding must in following: the system must allow it however unless requir
 * Provisional team members must accept being part of the team before they are added to the team and able to edit the project.
 * Team members must be able to remove themselves from a team.
 * Teams must be able to nominate one member of the team as Team Captain. Required.
-**@Cruion so we want a voting system? or is it enough to say memberA created the
-group so memberA is automatically the captain, memberA nominates memberB to be
-the captain, memberB accepts so now memberB is the captan, is this ok?**
-
 * Details of the team members are pulled from their user account.
 
 ## Regions
