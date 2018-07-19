@@ -2,19 +2,48 @@
 
 Model designs, including...
 
-- DB Schema
+- DB Table Schema
 - Validations
 - Associations
 - Possible Assignments
 - Permissions
 
-:grey_exclamation: Note on Permissions: parenthesis around a title means it sits outside the Assignment permissions framework.
+**Note on Permissions**: Parenthesis around a title means the title sits outside
+the Assignment permissions framework.
+
+**Note on Validations**: Constant values listed in the values column can be
+found in [Constants](Constants).
+
+## Index
+
+- [User](Models#user)
+- [Assignment](Models#assignment)
+- [Feedback](Models#feeback)
+- [Competition](Models#competition)
+- [Checkpoint](Models#checkpoint)
+- [Region](Models#region)
+- [Event](Models#event)
+- [Attendance](Models#attendance)
+- [Invitation](Models#invitation)
+- [Sponsor](Models#sponsor)
+- [Sponsorship](Models#sponsorship)
+- [TeamProject](Models#teamproject)
+- [TeamProjectDataset](Models#teamprojectdataset)
+- [Submission](Models#submission)
+- [Challenge](Models#challenge)
+- [ChallengeCriterion](Models#challengecriterion)
+- [Dataset](Models#dataset)
+- [Criterion](Models#criterion)
+- [ChallengeJudgement](Models#challengejudgement)
+- [PeoplesJudgement](Models#peoplesjudgement)
 
 ## User
 
 - [ ] Deadline - Stage 1
 
 To manage all the information associated with an authenticated user.
+
+### DB Table Schema
 
 Attribute                         | Type
 ----------------------------------|--------------------------
@@ -54,9 +83,9 @@ user_id, entity instance|  unique     | true
 
 ### Associations
 
-- One User can have many Feedbacks
-- One User can have many Assignments
-- One User can have many Attendances
+- One User can have many Feedbacks.
+- One User can have many Assignments.
+- One User can have many Attendances.
 
 #### Possible Assignments
 
@@ -66,7 +95,7 @@ Competition      | GovHack Management Team
 Competition      | Competition Director
 Competition      | Sponsorship Director
 Competition      | Chief Judge
-Competition      | GovHack Volunteer
+Competition      | GovHack Volunteer  
 Competition      | VIP
 Competition      | Participant
 Region           | Region Director
@@ -98,6 +127,8 @@ Title                   | Create  | Update | Read  | Destroy
 
 To denote the positions and permissions of different users on the platform.
 
+### DB Table Schema
+
 Attribute         | Type
 ------------------|---------
 id                | integer
@@ -126,6 +157,8 @@ To record such information from users as,
 - 'How did you hear about us?'.
 - 'What did you think of the competition?'.
 
+### DB Table Schema
+
 Attribute  | Type
 -----------|-----
 id         | integer
@@ -136,7 +169,7 @@ answer     | text
 ### Validations
 
 Attribute               | Constraint  | Value
-------------------------|-------------|----------
+------------------------|-------------|-------------------
 question                |  max length | MAX_STRING_LENGTH
 answer                  |  max length | MAX_STRING_LENGTH
 
@@ -151,6 +184,8 @@ answer                  |  max length | MAX_STRING_LENGTH
 To store information pertaining to a competition and act as record of
 steak holder participation by serving as a point of assignment that can be read
 on the whole platform.
+
+### DB Table Schema
 
 Attribute  | Type
 -----------|-----
@@ -167,9 +202,10 @@ end_time                | validity    | DateTime
 
 ### Associations
 
-- One Competition can have many Assignments as assignable
-- One Competition can have many Checkpoints
-- One Competition can have many Criteria
+- One Competition can have many Assignments as assignable.
+- One Competition can have many Checkpoints.
+- One Competition can have many Criteria.
+- One Competition can have many Datasets.
 
 #### Possible Assignments
 
@@ -192,16 +228,12 @@ GovHack Management Team |        |   :o:  |       |
 Competition Director    |        |   :o:  |       |  
 (Public User)           |        |        |  :o:  |  
 
-
-
 #### For Assignments to the Instance as GovHack Management Team
 
 Title                   | Create | Update | Read  | Destroy
 ------------------------|--------|--------|-------|--------
 (Admin)                 |   :o:  |   :o:  |  :o:  |  
 GovHack Management Team |   :o:  |   :o:  |  :o:  |   
-
-
 
 #### For Assignments to the Competition Instance as Competition Director AND
 #### For Assignments to the Competition Instance as Sponsorship Director AND
@@ -220,8 +252,6 @@ Title                   | Create | Update | Read  | Destroy
 GovHack Management Team |   :o:  |   :o:  |  :o:  |  
 (Authenticated User)    |   :o:  |        |       |  
 
-
-
 #### For the Checkpoint Instances Belonging to the Competition Instance
 
 Title                   | Create | Update | Read  | Destroy
@@ -230,9 +260,7 @@ GovHack Management Team |  :o:   |   :o:  |       |
 Competition Director    |  :o:   |   :o:  |       |  
 (Public User)           |        |        |  :o:  |  
 
-
-
-#### For Criteria Instances Belonging to the Competition Instance
+#### For Criterion Instances Belonging to the Competition Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -243,6 +271,8 @@ Chief Judge             | :o:     | :o:    |       |
 ## Checkpoint
 
 To store information on the deadlines for Competition Challenges.
+
+### DB Table Schema
 
 Attribute      | Type
 ---------------|---------
@@ -258,7 +288,7 @@ end_time                | validity    | DateTime
 
 ### Associations
 
-- One Checkpoint can have only one Competition
+- One Checkpoint can have only one Competition.
 
 ## Region
 
@@ -266,6 +296,8 @@ end_time                | validity    | DateTime
 
 To record region information and act as placeholder to define relationships
 between entities.
+
+### DB Table Schema
 
 Attribute       | Type
 ----------------|---------
@@ -323,7 +355,7 @@ Competition Director    |   :o:   |   :o:  |       |
 Region Director         |   :o:   |   :o:  |       |  
 (Public User)           |         |        |  :o:  |
 
-#### For the ChallengeCriteria Instances Belonging to the Challenge Instance Belonging to the Region Instance
+#### For the ChallengeCriterion Instances Belonging to the Challenge Instance Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -375,6 +407,8 @@ Sponsor Contacts        | :o:     | :o:    |       |
 
 To manage information concerning all competition events.
 
+### DB Table Schema
+
 Attribute         | Type
 ------------------|---------
 id                | integer
@@ -419,7 +453,7 @@ catering                | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
-- One Event can have many Assignments as Assignable.
+- One Event can have many Assignments as assignable.
 - One Event can have only one Region.
 - One Event can have only one Competition.
 
@@ -512,6 +546,8 @@ Event Support           |   :o:   |        |  :o:  |
 
 - [ ] Deadline - Stage 1
 
+### DB Table Schema
+
 Attribute     | Type
 --------------|---------
 id            | integer
@@ -529,16 +565,19 @@ date_notified           | DateTime    | true
 ### Associations
 
 - One Attendance has only one Assignment.
+- One Attendance can have many Invitations.
 
 ## Invitation
 
-A way to keep track of e-mail invites sent to a Competition Assignment.
+A way to keep track of e-mail invites sent to an Event Attendance.
+
+### DB Table Schema
 
 Attribute     | Type
 --------------|---------
 id            | integer
 issuer_id     | integer
-recipient_id  | integer
+attendance_id | integer
 status        | string
 email         | text
 
@@ -551,15 +590,17 @@ status                  | values      | sent, pending
 
 ### Associations
 
-- One Invitation has only two Assignments.
-  - One as issuer.
-  - One as recipient
+- One Invitation has only one Assignment.
+  - the issuing assignment (see relevant event permissions).
+- One Invitation has only one Attendance.
 
 ## Sponsor
 
 - [ ] Deadline - Stage 1
 
 To hold information on organisations sponsoring competition regions.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
@@ -609,6 +650,8 @@ GovHack Management Team |         | :o:    |       |
 
 To detail a Sponsor's patronage of a particular region.
 
+### DB Table Schema
+
 Attribute     | Type
 --------------|---------
 id            | integer
@@ -625,6 +668,8 @@ approved      | boolean
 ## TeamProject
 
 To store all information concerning a team and corresponding project.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
@@ -677,6 +722,10 @@ Team Member             | :o:     | :o:    |       |
 
 ## TeamProjectDataset
 
+To store the datasets utilised by a team project.
+
+### DB Table Schema
+
 Attribute        | Type
 -----------------|---------
 id               | integer
@@ -692,12 +741,14 @@ url                     | max length  | MAX_URL_LENGTH
 
 ### Associations
 
-- One TeamProjectDataset has only one TeamProject
+- One TeamProjectDataset has only one TeamProject.
 
 ## Submission
 
 To store a record of a TeamProject entry into a Challenge at a particular
 Checkpoint.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
@@ -716,11 +767,16 @@ justification           | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
-- One Submission has only one TeamProject
-- One Submission has only one Challenge
-- One Submission has only one Checkpoint
+- One Submission has only one TeamProject.
+- One Submission has only one Challenge.
+- One Submission has only one Checkpoint.
 
 ## Challenge
+
+To store information on a regional challenges and manage its associated
+entities.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
@@ -757,7 +813,12 @@ data_set_url            | max length  | MAX_URL_LENGTH
 
 - Judge
 
-## ChallengeCriteria
+## ChallengeCriterion
+
+To store alternate descriptions of a Criterion relevant to a particular
+Challenge.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
@@ -774,15 +835,20 @@ description             | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
-- One ChallengeCriteria can have only one Challenge.
-- One ChallengeCriteria can have only one Criteria.
+- One ChallengeCriterion can have only one Challenge.
+- One ChallengeCriterion can have only one Criterion.
 
 ## Dataset
+
+To store details of regional datasets used throughout a competition.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
 id               | integer
 region_id        | integer
+competition_id   | integer
 name             | string
 url              | string
 description      | text
@@ -797,9 +863,14 @@ description             | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
-- One Dataset has only one Region
+- One Dataset has only one Region.
+- One Dataset has only one Competition.
 
-## Criteria
+## Criterion
+
+To store details pertaining of Competition criteria for a competition.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
@@ -817,10 +888,15 @@ description             | max length  | MAX_TEXT_LENGTH
 
 ### Associations
 
-- One Criteria instance can have only one Competition instance.
-- One Criteria instance can have many ChallengeCriteria instances.
+- One Criterion can have only one Competition.
+- One Criterion can have many ChallengeCriteria.
 
 ## ChallengeJudgement
+
+To store the results of a Judges judgement for a particular submission in a
+particular challenge.
+
+### DB Table Schema
 
 Attribute              | Type
 -----------------------|---------
@@ -841,9 +917,14 @@ score                   | range       | MIN_SCORE ... MAX_SCORE
 - One ChallengeJudgement has only one Submission Instance.
 - One ChallengeJudgement has only one Assignment Instance.
   - The Judge's Assignment to the Challenge
-- One ChallengeJudgement has only one ChallengeCriteria Instance.
+- One ChallengeJudgement has only one ChallengeCriterion Instance.
 
 ## PeoplesJudgement
+
+To store the results of a Participant's judgement for a particular team project
+in a particular challenge.
+
+### DB Table Schema
 
 Attribute        | Type
 -----------------|---------
@@ -864,4 +945,4 @@ score                   | range       | MIN_SCORE ... MAX_SCORE
 - One PeoplesJudgement has only one TeamProject Instance.
 - One PeoplesJudgement has only one Assignment Instance.
   - The Participant's Assignment to the Competition.
-- One Judgement has only one Criteria Instance.
+- One Judgement has only one Criterion Instance.
