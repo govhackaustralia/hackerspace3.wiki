@@ -190,15 +190,13 @@ on the whole platform.
 Attribute  | Type
 -----------|-----
 id         | integer
-start_time | date-time
-end_time   | date-time
+year       | date-time
 
 ### Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-start_time              | validity    | DateTime
-end_time                | validity    | DateTime
+year                    | validity    | DateTime
 
 ### Associations
 
@@ -206,6 +204,7 @@ end_time                | validity    | DateTime
 - One Competition can have many Checkpoints.
 - One Competition can have many Criteria.
 - One Competition can have many Datasets.
+- One Competition can have many Sponsorships.
 
 #### Possible Assignments
 
@@ -652,18 +651,19 @@ To detail a Sponsor's patronage of a particular region.
 
 ### DB Table Schema
 
-Attribute     | Type
---------------|---------
-id            | integer
-region_id     | integer
-sponsor_id    | integer
-approved      | boolean
+Attribute      | Type
+---------------|---------
+id             | integer
+region_id      | integer
+competition_id | integer
+sponsor_id     | integer
+approved       | boolean
 
 ### Associations
 
 - One Sponsorship can have only one Sponsor.
-  - Dependant Destroy.
 - One Sponsorship can have only one Region.
+- One Sponsorship can have only one Competition.
 
 ## TeamProject
 
