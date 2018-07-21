@@ -10,13 +10,6 @@ A list of constants that will be set in the implementation.
 
 VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i
 
-# Name Field Maximum Length
-# Source: UK Gov. e-Government Interoperability Framework
-# http://webarchive.nationalarchives.gov.uk/+/http://www.cabinetoffice.gov.uk/media/254290/GDS%20Catalogue%20Vol%202.pdf
-# Note: Please notify and change to Australian Gov. Equivalent.
-
-MAX_FULL_NAME_LENGTH = 70
-
 # General String Lengths
 # Source: Old twitter tweet limit.
 # Note: Increase as needed.
@@ -48,5 +41,7 @@ MAX_URL_LENGTH = 2000
 MAX_TEXT_LENGTH = 5000
 MAX_LOCATION_NAME_LENGTH = 50
 MAX_ATTENDANCE_CAPACITY = 200,000
+MAX_FULL_NAME_LENGTH = 1000
+PHONE_NUMBER_LENGTH = 10
 
 ```
