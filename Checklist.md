@@ -214,7 +214,6 @@ Note regarding must in following: the system must allow it however unless requir
 - [ ] Sponsors must be able to be created by GovHack Management Team.
 - [ ] Sponsors must be able to be created by Region Directors.
 - [ ] Sponsors must be able to be created by Sponsorship Director.
-* Sponsors must be able to be created by an Authenticated User using a hidden URL. :question: **@Cruion Could you explain this one to me?**
 - [ ] Sponsors must be able to be edited by GovHack Management Team.
 - [ ] Sponsors must be able to be edited by Region Directors.
 - [ ] Sponsors must be able to be edited by Sponsorship Director.
@@ -338,3 +337,10 @@ Note regarding must in following: the system must allow it however unless requir
 * Once a checkpoint occurs (with timezone offset) in a region, Projects that have entered a Challenge in that timeslot must be publically viewable on the Challenge.
 
 * The Competition page must show popularity of Challenges.
+
+## Future Considerations
+The following are OUT OF SCOPE however should be noted.
+The same system should be usable in future years without clearing data or rehosting.
+Sponsors in the future will be able to complete a sponsorship expression of interest using the system. This will create an account for them during the process.
+Sponsors in the future will be able to complete securing their sponsorship using the system.
+Sponsors must be able to be created by an Authenticated User using a hidden URL. 
