@@ -1,25 +1,31 @@
 # Stages and Timetable
 
 Dot points are broad, more specific point by point stage completion tasks can
-be found in [Checklist](Checklist).
+be found in the [Checklist](Checklist).
 
-## End of July - Connection Event Sign-On
+## 27th of July - Connection Event Sign-On
+
+### MVP
 
 - Users
 - Regions
-- Event Locations
 - State Events (Connection/Awards)
+
+### Remaining Items
+
+- Competition Events
 - Sponsors
 
-## Mid August - Competition
+##  10th of August - Competition
 
 - TeamProject
 - Competition
 - Challenges
 - Datasets
 
-## Late August - Judging
+## 24th of August - Judging
 
+- Invitations
 - National Events (Red Carpet Awards)
 - Judging Criteria
 - Judging
