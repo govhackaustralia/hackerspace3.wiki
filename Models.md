@@ -18,7 +18,6 @@ found in [Constants](Constants).
 
 - [User](Models#user)
 - [Assignment](Models#assignment)
-- [Feedback](Models#feeback)
 - [Competition](Models#competition)
 - [Checkpoint](Models#checkpoint)
 - [Region](Models#region)
@@ -27,6 +26,7 @@ found in [Constants](Constants).
 - [Invitation](Models#invitation)
 - [Sponsor](Models#sponsor)
 - [Sponsorship](Models#sponsorship)
+- [SponsorshipType](Model#sponsorshiptype)
 - [TeamProject](Models#teamproject)
 - [TeamProjectDataset](Models#teamprojectdataset)
 - [Submission](Models#submission)
@@ -51,18 +51,21 @@ id                                | integer
 email                             | string  
 full_name                         | string  
 preferred_name                    | string
+organisation_name                 | string
+phone_number                      | string
 google_img                        | string
 govhack_img                       | string
 gravitar_img                      | string
 preferred_img                     | string
 dietary_requirements              | text
-t-shirt_size                      | string
-twitter_handle                    | string
+tshirt_size                       | string
+twitter                           | string
 mailing_list                      | boolean (default: false)
 challenge_sponsor_contact_place   | boolean (default: false)
 challenge_sponsor_contact_enter   | boolean (default: false)
 my_project_sponsor_contact        | boolean (default: false)
 me_govhack_contact                | boolean (default: false)
+how_did_you_hear                  | text
 [banking_details]                 | [multiple]
 [flight_preferences]              | [multiple]
 [room_share_preferences]          | [multiple]
@@ -75,15 +78,17 @@ Attribute               | Constraint  | Value
 ------------------------|-------------|----------------------------
 full_name               |  max length | MAX_FULL_NAME_LENGTH
 preferred_name          |  max length | MAX_FULL_NAME_LENGTH
+organisation_name       |  max length | MAX_FULL_NAME_LENGTH
+phone_number            |  max length | PHONE_NUMBER_LENGTH
 email                   |  validity   | VALID_EMAIL_REGEX
 preferred_img           |  values     | GovHack, Google, Gravitar
 dietary_requirements    |  max length | MAX_TEXT_LENGTH
 t-shirt_size            |  values     | S, M, L, etc
 user_id, entity instance|  unique     | true
+how_did_you_hear        |  max length | MAX_TEXT_LENGTH
 
 ### Associations
 
-- One User can have many Feedbacks.
 - One User can have many Assignments.
 - One User can have many Attendances.
 
@@ -92,6 +97,7 @@ user_id, entity instance|  unique     | true
 Assignment       | Title             
 -----------------|-------------------
 Competition      | GovHack Management Team
+Competition      | Admin
 Competition      | Competition Director
 Competition      | Sponsorship Director
 Competition      | Chief Judge
@@ -120,6 +126,7 @@ GovHack Management Team |   :o:   |   :o:  |   :o: |  :o:
 Title                   | Create  | Update | Read  | Destroy  
 ------------------------|---------|--------|-------|---------
 (Authenticated User)    |   :o:   |   :o:  |   :o: |  :o:
+Admin                   |   :o:   |   :o:  |   :o: |  :o:
 
 ## Assignment
 
@@ -148,34 +155,6 @@ title        |  values     | (see Possible Assignments in the User Model)
 - One Assignment has only one User.
   - Dependant: Destroy
 - One Assignment has only one Entity.
-
-## Feedback
-
-- [ ] Deadline - Stage 1
-
-To record such information from users as,
-- 'How did you hear about us?'.
-- 'What did you think of the competition?'.
-
-### DB Table Schema
-
-Attribute  | Type
------------|-----
-id         | integer
-user_id    | integer
-question   | string
-answer     | text
-
-### Validations
-
-Attribute               | Constraint  | Value
-------------------------|-------------|-------------------
-question                |  max length | MAX_STRING_LENGTH
-answer                  |  max length | MAX_STRING_LENGTH
-
-### Associations
-
-- One Feedback will have only one User.
 
 ## Competition
 
@@ -320,7 +299,7 @@ time_zone               | values                 | [Australian Time Zones]
 - One Region can have many Events.
 - One Region can have many Datasets.
 - One Region can have many Challenges.
-- One Region can have many Sponsorships.
+- One Region can have many Sponsorships as sponsorable.
 
 #### Possible Assignments
 
@@ -429,16 +408,18 @@ operation_hours   | text
 catering          | text
 lat               | float
 long              | float
+video_url         | string
 start_time        | date-time
 end_time          | date-time
+approval          | boolean (default: true)
 
 ### Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 name                    | max length  | MAX_LOCATION_NAME_LENGTH
-type                    | values      | Competition, State, National
-registration_type       | values      | Open, Open Invitation, Invitations Only
+type                    | values      | [see Event Types below]
+registration_type       | values      | [see Registration Types below]
 email                   | validity    | VALID_EMAIL_REGEX
 twitter                 | max length  | MAX_TWITTER_LENGTH
 promo_code              | max length  | MAX_TWITTER_LENGTH
@@ -449,12 +430,28 @@ parking                 | max length  | MAX_TEXT_LENGTH
 public_transport        | max length  | MAX_TEXT_LENGTH
 operation_hours         | max length  | MAX_TEXT_LENGTH
 catering                | max length  | MAX_TEXT_LENGTH
+video_url               | max length  | MAX_URL_LENGTH
+
+#### Event Types
+
+- Competition
+- State Connections
+- State Awards
+- National Awards
+
+#### Registration Types
+
+- Open
+- Open Invitation
+- Invitations Only
 
 ### Associations
 
 - One Event can have many Assignments as assignable.
 - One Event can have only one Region.
 - One Event can have only one Competition.
+- One Event can have many PromoCodes.
+- One Event can have only one Sponsorship through sponsorable.
 
 #### Possible Assignments
 
@@ -541,6 +538,26 @@ Region Support          |   :o:   |        |  :o:  |
 Event Hosts             |   :o:   |        |  :o:  |
 Event Support           |   :o:   |        |  :o:  |
 
+## PromoCode
+
+### DB Table Schema
+
+Attribute     | Type
+--------------|---------
+id            | integer
+event_id      | integer
+entry         | string
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+entry                   | presence    | true
+
+### Associations
+
+- One PromoCode has only one Event.
+
 ## Attendance
 
 - [ ] Deadline - Stage 1
@@ -558,7 +575,7 @@ status        | string
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-status                  | values      | Intending, Non-attending, Attended
+status                  | values      | Pending, Intending, Non-attending, Attended
 date_notified           | DateTime    | true
 
 ### Associations
@@ -609,6 +626,7 @@ logo             | string
 description      | text
 url              | string
 
+
 ### Validations
 
 Attribute               | Constraint  | Value
@@ -651,19 +669,70 @@ To detail a Sponsor's patronage of a particular region.
 
 ### DB Table Schema
 
-Attribute      | Type
----------------|---------
-id             | integer
-region_id      | integer
-competition_id | integer
-sponsor_id     | integer
-approved       | boolean
+Attribute           | Type
+--------------------|---------
+id                  | integer
+sponsor_id          | integer
+sponsorship_type_id | integer
+sponsorable_type    | string
+sponsorable_id      | integer
+approved            | boolean (default: false)
+type                | string
+order               | integer
 
 ### Associations
 
 - One Sponsorship can have only one Sponsor.
-- One Sponsorship can have only one Region.
+- One Sponsorship can have only one sponsorable.
+  - see Sponsorable Types below
 - One Sponsorship can have only one Competition.
+- One Sponsorship can have only one SponsorshipType
+
+#### Sponsorable Types
+
+- Region
+- Event
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    | :o:   |  
+Sponsorship Director    | :o:     | :o:    | :o:   |  
+
+## SponsorshipType
+
+To record the names of Sponsorship groups and the order which they appear in
+the sponsors list in events and regions.
+
+### DB Table Schema
+
+Attribute      | Type
+---------------|---------
+id             | integer
+competition_id | integer
+sponsorship_id | integer
+entry          | integer
+order          | integer
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+name                    | max length  | MAX_STRING_LENGTH
+name                    | unique      | true
+order                   | unique      | true
+
+### Associations
+
+- One SponsorshipType can have many Sponsorships.
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    | :o:   |  
+Sponsorship Director    | :o:     | :o:    | :o:   |  
 
 ## TeamProject
 
@@ -726,17 +795,21 @@ To store the datasets utilised by a team project.
 
 ### DB Table Schema
 
-Attribute        | Type
------------------|---------
-id               | integer
-name             | string
-url              | string
+Attribute          | Type
+-------------------|---------
+id                 | integer
+name               | string
+description        | text
+description_of_use | text
+url                | string
 
 ### Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 title                   | max length  | MAX_STRING_LENGTH
+description             | max length  | MAX_TEXT_LENGTH
+description_of_use      | max length  | MAX_TEXT_LENGTH
 url                     | max length  | MAX_URL_LENGTH
 
 ### Associations
