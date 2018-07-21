@@ -44,4 +44,8 @@ MAX_ATTENDANCE_CAPACITY = 200,000
 MAX_FULL_NAME_LENGTH = 1000
 PHONE_NUMBER_LENGTH = 10
 
+# Maximum time attendee has before place is potentially lost to someone else.
+
+MAX_DECISION_TIME = 2.minutes
+
 ```
