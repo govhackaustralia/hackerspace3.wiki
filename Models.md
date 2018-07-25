@@ -81,7 +81,6 @@ full_name               |  max length | MAX_FULL_NAME_LENGTH
 preferred_name          |  max length | MAX_FULL_NAME_LENGTH
 organisation_name       |  max length | MAX_FULL_NAME_LENGTH
 phone_number            |  max length | PHONE_NUMBER_LENGTH
-email                   |  validity   | VALID_EMAIL_REGEX
 preferred_img           |  values     | GovHack, Google, Gravitar
 dietary_requirements    |  max length | MAX_TEXT_LENGTH
 t-shirt_size            |  values     | S, M, L, etc
@@ -149,6 +148,7 @@ title             | string
 
 Attribute    | Constraint  | Value
 -------------|-------------|---------------------------------------------
+title        |  presence   | true
 title        |  values     | (see Possible Assignments in the User Model)
 
 ### Associations
@@ -170,7 +170,7 @@ on the whole platform.
 Attribute  | Type
 -----------|-----
 id         | integer
-year       | date-time
+year       | integer
 
 ### Validations
 
@@ -291,7 +291,24 @@ Attribute               | Constraint             | Value
 ------------------------|------------------------|----------
 name                    | max length             | MAX_LOCATION_NAME_LENGTH
 name                    | uniqueness             | true
-time_zone               | values                 | [Australian Time Zones]
+time_zone               | values                 | [see Australian Time Zones below]
+
+#### Australian Time Zones
+
+- (GMT+08:00) Perth
+- (GMT+08:45) Australia/Eucla
+- (GMT+09:30) Adelaide
+- (GMT+09:30) Australia/Broken_Hill
+- (GMT+09:30) Darwin
+- (GMT+10:00) Australia/Currie
+- (GMT+10:00) Australia/Lindeman
+- (GMT+10:00) Brisbane
+- (GMT+10:00) Canberra
+- (GMT+10:00) Hobart
+- (GMT+10:00) Melbourne
+- (GMT+10:00) Sydney
+- (GMT+10:30) Australia/Lord_Howe
+- (GMT+11:00) Antarctica/Macquarie
 
 ### Associations
 
@@ -396,13 +413,12 @@ competition_id    | integer
 name              | string
 type              | string
 registration_type | string
+capacity          | integer
 email             | string
 twitter           | string
 address           | text
-promo_code        | string
 accessibility     | text
 youth_support     | text
-capacity          | integer
 parking           | text
 public_transport  | text
 operation_hours   | text
@@ -421,12 +437,12 @@ Attribute               | Constraint  | Value
 name                    | max length  | MAX_LOCATION_NAME_LENGTH
 type                    | values      | [see Event Types below]
 registration_type       | values      | [see Registration Types below]
+capacity                | max length  | MAX_ATTENDANCE_CAPACITY
 email                   | validity    | VALID_EMAIL_REGEX
 twitter                 | max length  | MAX_TWITTER_LENGTH
 promo_code              | max length  | MAX_TWITTER_LENGTH
 accessibility           | max length  | MAX_TEXT_LENGTH
 youth_support           | max length  | MAX_TEXT_LENGTH
-capacity                | max length  | MAX_ATTENDANCE_CAPACITY
 parking                 | max length  | MAX_TEXT_LENGTH
 public_transport        | max length  | MAX_TEXT_LENGTH
 operation_hours         | max length  | MAX_TEXT_LENGTH
@@ -453,6 +469,7 @@ video_url               | max length  | MAX_URL_LENGTH
 - One Event can have only one Competition.
 - One Event can have many PromoCodes.
 - One Event can have only one Sponsorship through sponsorable.
+- One Event can have many Attendances.
 
 #### Possible Assignments
 
@@ -514,7 +531,7 @@ Title                   | Create  | Update | Read  | Destroy
 GovHack Management Team |   :o:   |   :o:  |  :o:  |  
 Region Directors        |   :o:   |   :o:  |  :o:  |  
 Region Support          |   :o:   |   :o:  |  :o:  |
-Event Hosts             |   :o:   |   :o:  |  :o:  |
+Event Host              |   :o:   |   :o:  |  :o:  |
 Event Support           |   :o:   |   :o:  |  :o:  |
 VIP                     |   :o:   |   :o:  |  :o:  |
 Participant             |   :o:   |   :o:  |  :o:  |   
@@ -568,19 +585,28 @@ entry                   | presence    | true
 Attribute     | Type
 --------------|---------
 id            | integer
+event_id      | integer
 assignment_id | integer
-date_notified | date-time
+time_notified | date-time
 status        | string
 
 ### Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-status                  | values      | Pending, Intending, Non-attending, Attended
-date_notified           | DateTime    | true
+status                  | values      | [see Possible Statuses below]
+time_notified           | DateTime    | true
+
+#### Possible Statuses
+
+- Pending
+- Intending
+- Non Attending
+- Attended
 
 ### Associations
 
+- One Attendance has only one Event.
 - One Attendance has only one Assignment.
 - One Attendance can have many Invitations.
 

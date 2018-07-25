@@ -1,19 +1,22 @@
 # Policies
 
-## GovHackAuthentication
+## User Name Display
+
+Where a preferred name has not been provided, the User's full name will be used.
+
+## GovHack Authentication
 
 - [ ] Deadline - Stage 1
 
 This will be implemented with Devise.
 
-## GoogleAccountAuthentication
+## Google Account Authentication
 
 - [ ] Deadline - Stage 1
 
 This will be implemented with Omniauth.
 
-
-## PictureOrder
+## Picture Order
 
 - [ ] Deadline - Stage 1
 
@@ -37,6 +40,10 @@ Assignment's title not be amended from anything to 'Participant' as this would
 potentially push a previously accepted and notified participant into the
 waitlist.
 
+## Attendance to Events Only For Assignments of Participant or VIP
+
+Someone can also not be both a Participant and a VIP
+
 ### Viewing Policy
 
 If a Participant has an Attendance set to 'Pending' they have a
@@ -48,12 +55,22 @@ attend before.
 
 Waitlistees should be notified if they are removed from the waiting list.
 
-## EventHide
+## Event Hide
 
 An event will be public and visible by default but will be able to be hidden
 by the GovHack Management Team.
 
-## SponsorOrder
+## Sponsor Order
 
 Sponsor's will be Ordered first in groups based on the SponsorshipType then
 within groups by date created.
+
+## Region Policy
+
+:exclamation: Need this clarified.
+
+At the moment, the 'root' region is assumed to be the national region, it's
+direct children are the states/territories and will store the time zone, and their
+children will not need to store a timezone.
+
+The root/national region will be preloaded by default.
