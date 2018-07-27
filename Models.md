@@ -55,8 +55,6 @@ preferred_name                    | string
 organisation_name                 | string
 phone_number                      | string
 google_img                        | string
-govhack_img                       | string
-gravitar_img                      | string
 preferred_img                     | string
 dietary_requirements              | text
 tshirt_size                       | string
@@ -91,6 +89,8 @@ how_did_you_hear        |  max length | MAX_TEXT_LENGTH
 
 - One User can have many Assignments.
 - One User can have many Attendances.
+- One User can have one GovHackImg attached.
+  - As an asset in an external storage platform (AWS S3)
 
 #### Possible Assignments
 
@@ -411,7 +411,7 @@ id                | integer
 region_id         | integer
 competition_id    | integer
 name              | string
-type              | string
+category_type     | string
 registration_type | string
 capacity          | integer
 email             | string
@@ -435,12 +435,11 @@ approval          | boolean (default: true)
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 name                    | max length  | MAX_LOCATION_NAME_LENGTH
-type                    | values      | [see Event Types below]
+category_type           | values      | [see Event Category Types below]
 registration_type       | values      | [see Registration Types below]
 capacity                | max length  | MAX_ATTENDANCE_CAPACITY
 email                   | validity    | VALID_EMAIL_REGEX
 twitter                 | max length  | MAX_TWITTER_LENGTH
-promo_code              | max length  | MAX_TWITTER_LENGTH
 accessibility           | max length  | MAX_TEXT_LENGTH
 youth_support           | max length  | MAX_TEXT_LENGTH
 parking                 | max length  | MAX_TEXT_LENGTH
@@ -449,14 +448,14 @@ operation_hours         | max length  | MAX_TEXT_LENGTH
 catering                | max length  | MAX_TEXT_LENGTH
 video_url               | max length  | MAX_URL_LENGTH
 
-#### Event Types
+#### Event Category Types
 
 - Competition
 - State Connections
 - State Awards
 - National Awards
 
-#### Registration Types
+#### Event Registration Types
 
 - Open
 - Open Invitation
@@ -648,20 +647,18 @@ To hold information on organisations sponsoring competition regions.
 Attribute        | Type
 -----------------|---------
 id               | integer
+competition_id   | integer
 name             | string
-logo             | string
 description      | text
-url              | string
-
+website          | string
 
 ### Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 name                    | max length  | MAX_FULL_NAME_LENGTH
-logo                    | max length  | MAX_URL_LENGTH
 description             | max length  | MAX_TEXT_LENGTH
-url                     | max length  | MAX_URL_LENGTH
+website                 | max length  | MAX_URL_LENGTH
 
 #### Possible Assignments
 
@@ -670,6 +667,8 @@ url                     | max length  | MAX_URL_LENGTH
 ### Associations
 
 - One Sponsor can have many Assignments as assignable.
+- One Sponsor can have one Logo attached.
+  - As an asset in an external storage platform (AWS S3)
 
 ### Permissions
 
@@ -704,8 +703,6 @@ sponsorship_type_id | integer
 sponsorable_type    | string
 sponsorable_id      | integer
 approved            | boolean (default: false)
-type                | string
-order               | integer
 
 ### Associations
 
@@ -738,8 +735,7 @@ Attribute      | Type
 ---------------|---------
 id             | integer
 competition_id | integer
-sponsorship_id | integer
-entry          | integer
+name           | integer
 order          | integer
 
 ### Validations
