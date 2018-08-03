@@ -23,7 +23,7 @@ found in [Constants](Constants).
 - [Region](Models#region)
 - [Event](Models#event)
 - [PromoCode](Models#promocode)
-- [Attendance](Models#attendance)
+- [Registration](Models#registration)
 - [Invitation](Models#invitation)
 - [Sponsor](Models#sponsor)
 - [Sponsorship](Models#sponsorship)
@@ -49,8 +49,8 @@ To manage all the information associated with an authenticated user.
 Attribute                         | Type
 ----------------------------------|--------------------------
 id                                | integer
-email                             | string  
-full_name                         | string  
+email                             | string  (default: '')
+full_name                         | string  (default: '')
 preferred_name                    | string
 organisation_name                 | string
 phone_number                      | string
@@ -88,7 +88,7 @@ how_did_you_hear        |  max length | MAX_TEXT_LENGTH
 ### Associations
 
 - One User can have many Assignments.
-- One User can have many Attendances.
+- One User can have many Registrations.
 - One User can have one GovHackImg attached.
   - As an asset in an external storage platform (AWS S3)
 
@@ -468,7 +468,7 @@ video_url               | max length  | MAX_URL_LENGTH
 - One Event can have only one Competition.
 - One Event can have many PromoCodes.
 - One Event can have only one Sponsorship through sponsorable.
-- One Event can have many Attendances.
+- One Event can have many Registrations.
 
 #### Possible Assignments
 
@@ -477,7 +477,7 @@ video_url               | max length  | MAX_URL_LENGTH
 
 ### Permissions
 
-#### For National Event (Open and Open Invite) Instance's Attendance Instances
+#### For National Event (Open and Open Invite) Instance's Registration Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -485,7 +485,7 @@ GovHack Management Team |   :o:   |   :o:  |  :o:  |
 VIP                     |   :o:   |   :o:  |  :o:  |
 Participant             |   :o:   |   :o:  |  :o:  |
 
-#### For National Event (Invite Only) Instance's Attendance Instances
+#### For National Event (Invite Only) Instance's Registration Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -497,7 +497,7 @@ Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team |   :o:   |        |  :o:  |  
 
-#### For State Event (Open and Open Invite) Instance's Attendance Instances
+#### For State Event (Open and Open Invite) Instance's Registration Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -507,7 +507,7 @@ Region Support          |   :o:   |   :o:  |  :o:  |
 VIP                     |   :o:   |   :o:  |  :o:  |
 Participant             |   :o:   |   :o:  |  :o:  |
 
-#### For State Event (Invite Only) Instance's Attendance Instances
+#### For State Event (Invite Only) Instance's Registration Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -523,7 +523,7 @@ GovHack Management Team |   :o:   |        |  :o:  |
 Region Directors        |   :o:   |        |  :o:  |  
 Region Support          |   :o:   |        |  :o:  |  
 
-#### For Competition Event (Open and Open Invite) Instance's Attendance Instances
+#### For Competition Event (Open and Open Invite) Instance's Registration Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -535,7 +535,7 @@ Event Support           |   :o:   |   :o:  |  :o:  |
 VIP                     |   :o:   |   :o:  |  :o:  |
 Participant             |   :o:   |   :o:  |  :o:  |   
 
-#### For Competition Event (Invite Only) Instance's Attendance Instances
+#### For Competition Event (Invite Only) Instance's Registration Instances
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
@@ -575,7 +575,7 @@ entry                   | presence    | true
 
 - One PromoCode has only one Event.
 
-## Attendance
+## Registration
 
 - [ ] Deadline - Stage 1
 
@@ -605,13 +605,13 @@ time_notified           | DateTime    | true
 
 ### Associations
 
-- One Attendance has only one Event.
-- One Attendance has only one Assignment.
-- One Attendance can have many Invitations.
+- One Registration has only one Event.
+- One Registration has only one Assignment.
+- One Registration can have many Invitations.
 
 ## Invitation
 
-A way to keep track of e-mail invites sent to an Event Attendance.
+A way to keep track of e-mail invites sent to an Event Registration.
 
 ### DB Table Schema
 
@@ -634,7 +634,7 @@ status                  | values      | sent, pending
 
 - One Invitation has only one Assignment.
   - the issuing assignment (see relevant event permissions).
-- One Invitation has only one Attendance.
+- One Invitation has only one Registration.
 
 ## Sponsor
 
@@ -749,6 +749,32 @@ order                   | unique      | true
 ### Associations
 
 - One SponsorshipType can have many Sponsorships.
+
+### Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    | :o:   |  
+Sponsorship Director    | :o:     | :o:    | :o:   |  
+
+## EventPartnership
+
+To document an instance where a sponsor has entered a relationship with an
+event.
+
+### DB Table Schema
+
+Attribute      | Type
+---------------|---------
+id             | integer
+event_id       | integer
+sponsor_id     | integer
+approved       | boolean
+
+### Associations
+
+- One EventPartnership must have only one Sponsor
+- One EventPartnership must have only one Event
 
 ### Permissions
 
