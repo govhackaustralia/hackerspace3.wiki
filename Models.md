@@ -793,6 +793,7 @@ To act as a central location for all things to do with a team's works.
 Attribute        | Type
 -----------------|---------
 id               | integer
+event_id         | integer
 status           | string
 
 ### Validations
@@ -803,6 +804,7 @@ status                  | values      | [active, non-active]
 
 ### Associations
 
+- One TeamProject has one Event
 - One TeamProject has many TeamProjectVersions
 - One TeamProject has many TeamProjectDatasets
 - One TeamProject has many Submissions.
@@ -839,7 +841,6 @@ thumbnail        | string
 high_res_img     | string
 description      | text
 data_story       | text
-event_id         | integer
 source_code_url  | string
 video_url        | string
 homepage_url     | string
