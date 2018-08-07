@@ -1,5 +1,3 @@
-# TeamProject
-
 To act as a central location for all things to do with a team's works.
 
 ## DB Table Schema

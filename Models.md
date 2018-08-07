@@ -17,7 +17,7 @@ found in [Constants](Constants).
 ## Index
 
 - [User](Models#user)
-- [Assignment](Models#assignment)
+- [Assignment](models/Assignment)
 - [Competition](Models#competition)
 - [Checkpoint](Models#checkpoint)
 - [Region](Models#region)
@@ -28,7 +28,7 @@ found in [Constants](Constants).
 - [Sponsor](Models#sponsor)
 - [Sponsorship](Models#sponsorship)
 - [SponsorshipType](Models#sponsorshiptype)
-- [TeamProject](Models#teamproject)
+- [TeamProject](models/TeamProject)
 - [TeamProjectVersion](Models#teamprojectversion)
 - [TeamProjectDataset](Models#teamprojectdataset)
 - [Submission](Models#submission)
@@ -128,35 +128,6 @@ Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|---------
 (Authenticated User)    |   :o:   |   :o:  |   :o: |  :o:
 Admin                   |   :o:   |   :o:  |   :o: |  :o:
-
-## Assignment
-
-- [ ] Deadline - Stage 1
-
-To denote the positions and permissions of different users on the platform.
-
-### DB Table Schema
-
-Attribute         | Type
-------------------|---------
-id                | integer
-user_id           | integer
-assignable_type   | string
-assignable_id     | integer
-title             | string
-
-### Validations
-
-Attribute    | Constraint  | Value
--------------|-------------|---------------------------------------------
-title        |  presence   | true
-title        |  values     | (see Possible Assignments in the User Model)
-
-### Associations
-
-- One Assignment has only one User.
-  - Dependant: Destroy
-- One Assignment has only one Entity.
 
 ## Competition
 
@@ -783,49 +754,6 @@ Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team | :o:     | :o:    | :o:   |  
 Sponsorship Director    | :o:     | :o:    | :o:   |  
-
-## TeamProject
-
-To act as a central location for all things to do with a team's works.
-
-### DB Table Schema
-
-Attribute        | Type
------------------|---------
-id               | integer
-event_id         | integer
-status           | string
-
-### Validations
-
-Attribute               | Constraint  | Value
-------------------------|-------------|----------
-status                  | values      | [active, non-active]
-
-### Associations
-
-- One TeamProject has one Event
-- One TeamProject has many TeamProjectVersions
-- One TeamProject has many TeamProjectDatasets
-- One TeamProject has many Submissions.
-
-#### Possible Assignments
-
-- Team Captain
-- Team Member
-
-### Permissions
-
-#### For the TeamProject Instance AND
-#### For the TeamProject Instance's TeamProjectVersion Instances AND
-#### For the TeamProject Instance's Submission Instances AND
-#### For the TeamProject Instance's TeamProjectDataset Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-Team Captain            | :o:     | :o:    |       |
-Team Member             | :o:     | :o:    |       |
-(Public User)           |         |        |  :o:  |
 
 ## TeamProjectVersion
 
