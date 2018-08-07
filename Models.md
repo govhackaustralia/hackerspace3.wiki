@@ -29,6 +29,7 @@ found in [Constants](Constants).
 - [Sponsorship](Models#sponsorship)
 - [SponsorshipType](Models#sponsorshiptype)
 - [TeamProject](Models#teamproject)
+- [TeamProjectVersion](Models#teamprojectversion)
 - [TeamProjectDataset](Models#teamprojectdataset)
 - [Submission](Models#submission)
 - [Challenge](Models#challenge)
@@ -785,7 +786,48 @@ Sponsorship Director    | :o:     | :o:    | :o:   |
 
 ## TeamProject
 
-To store all information concerning a team and corresponding project.
+To act as a central location for all things to do with a team's works.
+
+### DB Table Schema
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+status           | string
+
+### Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+status                  | values      | [active, non-active]
+
+### Associations
+
+- One TeamProject has many TeamProjectVersions
+- One TeamProject has many TeamProjectDatasets
+- One TeamProject has many Submissions.
+
+#### Possible Assignments
+
+- Team Captain
+- Team Member
+
+### Permissions
+
+#### For the TeamProject Instance AND
+#### For the TeamProject Instance's TeamProjectVersion Instances AND
+#### For the TeamProject Instance's Submission Instances AND
+#### For the TeamProject Instance's TeamProjectDataset Instances
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+Team Captain            | :o:     | :o:    |       |
+Team Member             | :o:     | :o:    |       |
+(Public User)           |         |        |  :o:  |
+
+## TeamProjectVersion
+
+To store all information concerning a TeamProject.
 
 ### DB Table Schema
 
@@ -807,8 +849,6 @@ homepage_url     | string
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 title                   | max length  | MAX_STRING_LENGTH
-thumbnail               | max length  | MAX_URL_LENGTH
-high_res_img            | max length  | MAX_URL_LENGTH
 description             | max length  | MAX_TEXT_LENGTH
 data_story              | max length  | MAX_TEXT_LENGTH
 source_code_url         | max length  | MAX_URL_LENGTH
@@ -817,26 +857,11 @@ homepage_url            | max length  | MAX_URL_LENGTH
 
 ### Associations
 
-- One TeamProject has many Assignments as assignable.
-- One TeamProject has many Submissions.
-- One TeamProject has many TeamProjectDatasets.
-
-#### Possible Assignments
-
-- Team Captain
-- Team Member
-
-### Permissions
-
-#### For the TeamProject Instance AND
-#### For the TeamProject Instance's Submission Instances AND
-#### For the TeamProject Instance's TeamProjectDataset Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-Team Captain            | :o:     | :o:    |       |
-Team Member             | :o:     | :o:    |       |
-(Public User)           |         |        |  :o:  |
+- One TeamProjectVersion has only one TeamProject
+- One TeamProjectVersion has many thumbnails
+  - As an asset in an external storage platform (AWS S3)
+- One TeamProjectVersion has many high_res_img
+  - As an asset in an external storage platform (AWS S3)
 
 ## TeamProjectDataset
 
