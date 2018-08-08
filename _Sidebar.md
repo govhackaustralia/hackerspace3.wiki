@@ -6,8 +6,32 @@
 
 ## Design Documents
 
-- [Models](Models)
 - [Views](Views)
+
+### Models
+
+- [User](User)
+- [Assignment](Assignment)
+- [Competition](Competition)
+- [Checkpoint](Checkpoint)
+- [Region](Region)
+- [Event](Event)
+- [PromoCode](Promocode)
+- [Registration](Registration)
+- [Invitation](Invitation)
+- [Sponsor](Sponsor)
+- [Sponsorship](Sponsorship)
+- [SponsorshipType](SponsorshipType)
+- [Team](Team)
+- [Project](Project)
+- [TeamDataset](TeamDataset)
+- [Submission](Submission)
+- [Challenge](Challenge)
+- [ChallengeCriterion](ChallengeCriterion)
+- [Dataset](Dataset)
+- [Criterion](Criterion)
+- [ChallengeJudgement](ChallengeJudgement)
+- [PeoplesJudgement](PeoplesJudgement)
 
 ## Configuration Documents
 

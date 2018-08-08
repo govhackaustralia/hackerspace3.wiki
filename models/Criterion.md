@@ -1,0 +1,22 @@
+To store details pertaining of Competition criteria for a competition.
+
+## DB Table Schema
+
+Attribute        | Type
+-----------------|---------
+id               | integer
+competition_id   | integer
+description      | text
+category         | string
+
+## Validations
+
+Attribute               | Constraint  | Value
+------------------------|-------------|----------
+category                | values      | people's choice, regional challenge
+description             | max length  | MAX_TEXT_LENGTH
+
+## Associations
+
+- One Criterion can have only one Competition.
+- One Criterion can have many ChallengeCriteria.
