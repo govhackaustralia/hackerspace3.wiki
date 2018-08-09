@@ -21,7 +21,7 @@ be found in the [Checklist](Checklist).
 - TeamProject
 - Competition
 - Challenges
-- Datasets
+- DataSets
 
 ## 24th of August - Judging
 

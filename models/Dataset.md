@@ -21,5 +21,5 @@ description             | max length  | MAX_TEXT_LENGTH
 
 ## Associations
 
-- One Dataset has only one Region.
-- One Dataset has only one Competition.
+- One DataSet has only one Region.
+- One DataSet has only one Competition.

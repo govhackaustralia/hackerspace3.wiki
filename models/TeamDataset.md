@@ -22,4 +22,4 @@ url                     | max length  | MAX_URL_LENGTH
 
 ## Associations
 
-- One TeamDataset has only one Team.
+- One TeamDataSet has only one Team.

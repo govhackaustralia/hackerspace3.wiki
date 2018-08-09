@@ -42,7 +42,7 @@ time_zone               | values                 | [see Australian Time Zones be
 - One Region can have many Assignments as Assignable.
 - One Region can have many child Regions.
 - One Region can have many Events.
-- One Region can have many Datasets.
+- One Region can have many DataSets.
 - One Region can have many Challenges.
 - One Region can have many Sponsorships as sponsorable.
 
@@ -114,7 +114,7 @@ Event Hosts             |         |   :o:  |       |
 Event Support           |         |   :o:  |       |  
 (Public User)           |         |        |  :o:  |  
 
-### For Dataset Instances Belonging to the Region Instance
+### For DataSet Instances Belonging to the Region Instance
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------

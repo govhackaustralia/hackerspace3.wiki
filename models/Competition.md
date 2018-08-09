@@ -22,7 +22,7 @@ year                    | validity    | DateTime
 - One Competition can have many Assignments as assignable.
 - One Competition can have many Checkpoints.
 - One Competition can have many Criteria.
-- One Competition can have many Datasets.
+- One Competition can have many DataSets.
 - One Competition can have many Sponsorships.
 
 ### Possible Assignments
