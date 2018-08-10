@@ -13,13 +13,13 @@ next to them.
 - [x] Public users must be given the option to consent to be added to the GovHack mailing list.
 - [x] Public users must be able to login to accounts using a Google Account.
 - [x] Public users must be able to login to accounts using an email and password.
-- [ ] Public users must be able to browse published projects.
-- [ ] Public users must be able to browse challenges.
+- [x] Public users must be able to browse published projects.
+- [x] Public users must be able to browse challenges.
 - [ ] Public users must be able to search/sort/filter/browse projects by location/challenge/title.
 - [x] Public users must be able to browse events.
-- [ ] Public users must be able to browse data.
+- [x] Public users must be able to browse data.
 - [ ] Public users must be able to search/sort/filter data by name/region/description.
-- [ ] Public users must be able to register to attend National Events with a promo code.
+* Public users must be able to register to attend National Events with a promo code.
 - [ ] Public users must be able to download CSV non sensitive versions of all projects.
 - [ ] Public users must be able to download CSV non sensitive versions of all challenges.
 - [ ] Public users must be able to download CSV non sensitive versions of all datasets.
@@ -28,11 +28,11 @@ next to them.
 ## Authenticated users
 
 - [x] Authenticated users must be able to manage their account.
-- [ ] Authenticated users must be able to browse published projects.
+- [x] Authenticated users must be able to browse published projects.
 - [x] Authenticated users must be able to browse challenges.
 - [ ] Authenticated users must be able to search/sort/filter/browse projects by location/challenge/title/favourite.
 - [x] Authenticated users must be able to browse events.
-- [ ] Authenticated users must be able to browse data.
+- [x] Authenticated users must be able to browse data.
 - [ ] Authenticated users must be able to search/sort/filter data by name/region/description.
 - [ ] Authenticated users must be able to favourite a project.
 - [ ] Authenticated users must be able to unfavourite a project.
@@ -42,8 +42,8 @@ next to them.
 - [ ] Authenticated users must be able to download CSV non sensitive versions of all event locations.
 - [x] Authenticated users must be able to register to attend an Event Location.
 - [x] Authenticated users must be able to register to attend State Events with or without an invitation.
-- [ ] Authenticated users must be able to register to attend National Events with an invitation.
-- [ ] Authenticated users must be able to register to attend National Events with a promo code.
+* Authenticated users must be able to register to attend National Events with an invitation.
+* Authenticated users must be able to register to attend National Events with a promo code.
 - [x] Authenticated users must be able to unregister from attending an event.
 - [x] Authenticated users must be able to register to attend multiple events.
 - [x] Authenticated users must be able to waitlist to attend an event if it is a capacity.
@@ -83,7 +83,7 @@ Note regarding must in following: the system must allow it however unless requir
 
 - [x] Accounts can be marked as GovHack Management Team.
 - [x] Accounts can be marked as GovHack Volunteers.
-- [ ] Accounts can be marked as Sponsor Contacts.
+- [x] Accounts can be marked as Sponsor Contacts.
 * Accounts can be marked as Judges.
 - [x] Accounts can be marked as Sponsorship Director.
 - [x] Accounts can be marked as Competition Director.
@@ -114,13 +114,13 @@ Note regarding must in following: the system must allow it however unless requir
    * Automatically filled based on team member make up. Where differences - give choice between.
 - [x] Projects must have a Event Location. Required.
    * Automatically filled based on team member make up. Where differences - give choice between.
-- [ ] Projects must have up to five state/territory region challenges enter.
+- [x] Projects must have up to five state/territory region challenges enter.
    * Ranked Checkboxes generated from region and national challenge lists.
-- [ ] Projects must have up to five national region challenges enter.
+- [x] Projects must have up to five national region challenges enter.
    * Ranked Checkboxes generated from region and national challenge lists.
 - [ ] Projects must only be able to add a challenge to a ranked slot if the associated checkpoint in The Competition has not occurred.
 - [ ] Projects must be able to remove a challenge after the associated checkpoint in The Competition has occurred.
-- [ ] For each challenge, projects must have a justification for why their entry meets the requirements of the challenge.
+- [x] For each challenge, projects must have a justification for why their entry meets the requirements of the challenge.
    * Not publically viewable.
 - [x] Projects must have a source code URL.
 - [x] Projects must have a video URL.
@@ -147,7 +147,7 @@ Note regarding must in following: the system must allow it however unless requir
 
 ## Regions
 - [x] Regions must be able to be created only by GovHack Management Team.
-- [ ] Regions must be able to be edited only by GovHack Management Team.
+- [x] Regions must be able to be edited only by GovHack Management Team.
 - [x] Regions must have a Name. Required.
    * National, Queensland, Northern Territory, etc.
 - [x] Regions must be able to have a parent Region.
@@ -156,44 +156,13 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Regions must be able to be assigned Region Support.
 - [x] Regions must be able to have a timezone offset.
 
-## Event Locations
-
-- [x] Event Locations must be able to be created by GovHack Management Team.
-- [ ] Event Locations must be able to be created by Region Directors.
-- [ ] Event Locations must be able to be created by Region Support.
-- [x] Event Locations must be able to be edited by GovHack Management Team.
-- [ ] Event Locations must be able to be edited by their Region Directors.
-- [ ] Event Locations must be able to be edited by their Region Support.
-- [ ] Event Locations must be able to be edited by their Event Hosts.
-- [ ] Event Locations must be able to be edited by their Event Support.
-- [x] Event Locations must have a Region. Required.
-- [x] Event Locations must have a name. Required.
-- [x] Event Locations must be able to be assigned Event Hosts.
-- [x] Event Locations must be able to be assigned Event Support.
-- [x] Event Locations must have an email address.
-- [x] Event Locations must have a Twitter account.
-* ~~Event Locations must have a name.~~ :exclamation: duplicate
-- [x] Event Locations must have an address.
-- [x] Event Locations must have accessibility information.
-- [x] Event Locations must have youth support information.
-- [x] Event Locations must have a capacity.
-- [x] Event Locations must have parking information.
-- [x] Event Locations must have public transport information.
-- [x] Event Locations must have hours of operation information.
-- [x] Event Locations must have catering information.
-- [ ] Event Locations must have geographical (Lat/Long) information.
-- [x] Accounts with edit permissions must be able to view registered attending accounts.
-* Accounts with edit permissions must be able to contact registered attending accounts.
-- [x] Accounts with edit permissions must be able to add attendees without accounts.
-- [ ] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
-
 ## Challenges
 
 - [x] Challenges must be able to be created by GovHack Management Team.
-- [ ] Challenges must be able to be created by Region Directors.
+- [x] Challenges must be able to be created by Region Directors.
 - [x] Challenges must be able to be created by the Competition Director.
 - [x] Challenges must be able to be edited by GovHack Management Team.
-- [ ] Challenges must be able to be edited by Region Directors.
+- [x] Challenges must be able to be edited by Region Directors.
 - [x] Challenges must be able to be edited by the Competition Director.
 - [ ] Challenges must be able to be approved for publication by GovHack Management Team.
 - [ ] Challenges must be able to be approved for publication by the Competition Director.
@@ -203,10 +172,10 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Challenges must have a long description.
 - [ ] Challenges must have a image.
 - [x] Challenges must have a video URL.
-- [ ] Challenges must have dataset field URLs.
+- [x] Challenges must have dataset field URLs.
 - [x] Challenges must have an eligibility criteria description.
-- [ ] Challenges must have a Sponsor(s).
-- [ ] Challenges must be able to be assigned Judges.
+- [x] Challenges must have a Sponsor(s).
+* Challenges must be able to be assigned Judges.
 
 ## Sponsors
 
@@ -241,6 +210,37 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] DataSets must have a Region.
 - [ ] DataSets must attempt to auto populate name and description from CKAN API.
 
+## Event Locations
+
+- [x] Event Locations must be able to be created by GovHack Management Team.
+- [x] Event Locations must be able to be created by Region Directors.
+- [x] Event Locations must be able to be created by Region Support.
+- [x] Event Locations must be able to be edited by GovHack Management Team.
+- [x] Event Locations must be able to be edited by their Region Directors.
+- [x] Event Locations must be able to be edited by their Region Support.
+- [x] Event Locations must be able to be edited by their Event Hosts.
+- [x] Event Locations must be able to be edited by their Event Support.
+
+- [x] Event Locations must have a Region. Required.
+- [x] Event Locations must have a name. Required.
+- [x] Event Locations must be able to be assigned Event Hosts.
+- [x] Event Locations must be able to be assigned Event Support.
+- [x] Event Locations must have an email address.
+- [x] Event Locations must have a Twitter account.
+- [x] Event Locations must have an address.
+- [x] Event Locations must have accessibility information.
+- [x] Event Locations must have youth support information.
+- [x] Event Locations must have a capacity.
+- [x] Event Locations must have parking information.
+- [x] Event Locations must have public transport information.
+- [x] Event Locations must have hours of operation information.
+- [x] Event Locations must have catering information.
+- [x] Event Locations must have geographical (Lat/Long) information.
+- [x] Accounts with edit permissions must be able to view registered attending accounts.
+* Accounts with edit permissions must be able to contact registered attending accounts.
+- [x] Accounts with edit permissions must be able to add attendees without accounts.
+- [x] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
+
 ## State Events (Connections / Awards)
 
 - [x] State Events must be able to be created by GovHack Management Team.
@@ -249,6 +249,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] State Events must be able to be edited by GovHack Management Team.
 - [x] State Events must be able to be edited by Region Directors.
 - [x] State Events must be able to be edited by Region Support.
+
 - [x] State Events must have a name. Required.
 - [x] State Events must have a Region.
 - [x] State Events must have a date.
@@ -277,6 +278,7 @@ Note regarding must in following: the system must allow it however unless requir
 
 * National Events must be able to be created by GovHack Management Team.
 * National Events must be able to be edited by GovHack Management Team.
+
 * National Events must have a name. Required.
 * National Events must have a Region.
 * National Events must have a date.
@@ -331,9 +333,9 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] The Competition must be able to have ending times.
 - [x] The Competition must be able to have five checkpoint times.
 
-- [ ] Each checkpoint time must be associated with a projects challenge timeslot.
-- [ ] Once a checkpoint occurs (with timezone offset) in a region, Challenges in the timeslot must be publically viewable on the Project.
-- [ ] Once a checkpoint occurs (with timezone offset) in a region, Projects that have entered a Challenge in that timeslot must be publically viewable on the Challenge.
+- [ ] Each checkpoint time must be associated with a projects challenge time slot.
+- [ ] Once a checkpoint occurs (with timezone offset) in a region, Challenges in the time slot must be publicly viewable on the Project.
+- [ ] Once a checkpoint occurs (with timezone offset) in a region, Projects that have entered a Challenge in that time slot must be publicly viewable on the Challenge.
 
 - [ ] The Competition page must show popularity of Challenges.
 
