@@ -1,4 +1,4 @@
-To store a record of a TeamProject entry into a Challenge at a particular
+To store a record of a Team entry into a Challenge at a particular
 Checkpoint.
 
 ## DB Table Schema
@@ -20,9 +20,9 @@ justification           | max length  | MAX_TEXT_LENGTH
 
 ## Associations
 
-- One Submission has only one TeamProject.
-- One Submission has only one Challenge.
-- One Submission has only one Checkpoint.
+- One Entry has only one TeamProject.
+- One Entry has only one Challenge.
+- One Entry has only one Checkpoint.
 
 ## Permissions
 

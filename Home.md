@@ -42,7 +42,7 @@ found in [Constants](Constants).
 - [Team](Team)
 - [Project](Project)
 - [TeamDataSet](TeamDataSet)
-- [Submission](Submission)
+- [Entry](Entry)
 - [Challenge](Challenge)
 - [ChallengeCriterion](ChallengeCriterion)
 - [DataSet](DataSet)

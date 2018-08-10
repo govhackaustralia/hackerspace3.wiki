@@ -23,7 +23,7 @@ event_id         | integer
 - One Team has many Projects
 - One Team has one current Project
 - One Team has many TeamDataSets
-- One Team has many Submissions.
+- One Team has many Entries.
 
 ### Possible Assignments
 
