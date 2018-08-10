@@ -32,17 +32,9 @@ website                 | max length  | MAX_URL_LENGTH
 
 ## Permissions
 
-### For a Sponsor Instance
-
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team | :o:     | :o:    |       |  
 Region Directors        | :o:     | :o:    |       |  
 Sponsorship Director    | :o:     | :o:    |       |  
 Sponsor Contact         |         | :o:    |       |  
-
-### For a Sponsor Instance's Sponsorship Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |         | :o:    |       |  

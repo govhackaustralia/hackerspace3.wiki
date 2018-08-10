@@ -30,3 +30,11 @@ homepage_url            | max length  | MAX_URL_LENGTH
   - As an asset in an external storage platform (AWS S3)
 - One Project has many high_res_img
   - As an asset in an external storage platform (AWS S3)
+
+## Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+Team Captain            | :o:     | :o:    |       |
+Team Member             | :o:     | :o:    |       |
+(Public User)           |         |        |  :o:  |

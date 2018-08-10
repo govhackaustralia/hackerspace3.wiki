@@ -23,3 +23,11 @@ justification           | max length  | MAX_TEXT_LENGTH
 - One Submission has only one TeamProject.
 - One Submission has only one Challenge.
 - One Submission has only one Checkpoint.
+
+## Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+Team Captain            | :o:     | :o:    |       |
+Team Member             | :o:     | :o:    |       |
+(Public User)           |         |        |  :o:  |

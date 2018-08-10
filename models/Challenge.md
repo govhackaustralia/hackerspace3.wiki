@@ -37,3 +37,21 @@ data_set_url            | max length  | MAX_URL_LENGTH
 ### Possible Assignments
 
 - Judge
+
+## Permissions
+
+### Approval only
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+Competition Director    |         |   :o:  |       |  
+(Public User)           |         |        |  :o:  |
+
+### Remaining
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |   :o:  |       |  
+Competition Director    |   :o:   |   :o:  |       |  
+Region Director         |   :o:   |   :o:  |       |  
+(Public User)           |         |        |  :o:  |

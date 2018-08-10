@@ -23,3 +23,11 @@ url                     | max length  | MAX_URL_LENGTH
 ## Associations
 
 - One TeamDataSet has only one Team.
+
+## Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+Team Captain            | :o:     | :o:    |       |
+Team Member             | :o:     | :o:    |       |
+(Public User)           |         |        |  :o:  |

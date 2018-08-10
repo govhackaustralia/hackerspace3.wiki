@@ -32,11 +32,6 @@ event_id         | integer
 
 ## Permissions
 
-### For the Team Instance AND
-### For the Team Instance's Project Instances AND
-### For the Team Instance's Submission Instances AND
-### For the Team Instance's TeamDataSet Instances
-
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 Team Captain            | :o:     | :o:    |       |

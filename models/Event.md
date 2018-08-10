@@ -76,80 +76,29 @@ video_url               | max length  | MAX_URL_LENGTH
 
 ## Permissions
 
-### For National Event (Open and Open Invite) Instance's Registration Instances
+### For Event Type Connection
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |  :o:  |  
-VIP                     |   :o:   |   :o:  |  :o:  |
-Participant             |   :o:   |   :o:  |  :o:  |
+GovHack Management Team |   :o:   |   :o:  |       |  
+Region Directors        |   :o:   |   :o:  |       |  
+Region Support          |   :o:   |   :o:  |       |  
+(Public User)           |         |        |  :o:  |  
 
-### For National Event (Invite Only) Instance's Registration Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |  :o:  |  
-
-### For National Event Instance's Invitation Instances
+### For Event Type Competition
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |        |  :o:  |  
+GovHack Management Team |   :o:   |   :o:  |       |  
+Region Directors        |   :o:   |   :o:  |       |  
+Region Support          |   :o:   |   :o:  |       |  
+Event Hosts             |         |   :o:  |       |  
+Event Support           |         |   :o:  |       |  
+(Public User)           |         |        |  :o:  |  
 
-### For State Event (Open and Open Invite) Instance's Registration Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |  :o:  |  
-Region Directors        |   :o:   |   :o:  |  :o:  |  
-Region Support          |   :o:   |   :o:  |  :o:  |  
-VIP                     |   :o:   |   :o:  |  :o:  |
-Participant             |   :o:   |   :o:  |  :o:  |
-
-### For State Event (Invite Only) Instance's Registration Instances
+### For the Event Type National
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |  :o:  |  
-Region Directors        |   :o:   |   :o:  |  :o:  |  
-Region Support          |   :o:   |   :o:  |  :o:  |  
-
-### For State Event Instance's Invitation Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |        |  :o:  |  
-Region Directors        |   :o:   |        |  :o:  |  
-Region Support          |   :o:   |        |  :o:  |  
-
-### For Competition Event (Open and Open Invite) Instance's Registration Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |  :o:  |  
-Region Directors        |   :o:   |   :o:  |  :o:  |  
-Region Support          |   :o:   |   :o:  |  :o:  |
-Event Host              |   :o:   |   :o:  |  :o:  |
-Event Support           |   :o:   |   :o:  |  :o:  |
-VIP                     |   :o:   |   :o:  |  :o:  |
-Participant             |   :o:   |   :o:  |  :o:  |   
-
-### For Competition Event (Invite Only) Instance's Registration Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |  :o:  |  
-Region Directors        |   :o:   |   :o:  |  :o:  |  
-Region Support          |   :o:   |   :o:  |  :o:  |
-Event Hosts             |   :o:   |   :o:  |  :o:  |
-Event Support           |   :o:   |   :o:  |  :o:  |
-
-### For Competition Event Instance's Invitation Instances
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |        |  :o:  |  
-Region Directors        |   :o:   |        |  :o:  |  
-Region Support          |   :o:   |        |  :o:  |  
-Event Hosts             |   :o:   |        |  :o:  |
-Event Support           |   :o:   |        |  :o:  |
+GovHack Management Team |   :o:   |   :o:  |       |  
+(Public User)           |         |        |  :o:  |  

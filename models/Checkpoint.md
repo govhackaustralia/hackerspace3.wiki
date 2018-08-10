@@ -17,3 +17,11 @@ end_time                | validity    | DateTime
 ## Associations
 
 - One Checkpoint can have only one Competition.
+
+## Permissions
+
+Title                   | Create | Update | Read  | Destroy
+------------------------|--------|--------|-------|--------
+GovHack Management Team |  :o:   |   :o:  |       |  
+Competition Director    |  :o:   |   :o:  |       |  
+(Public User)           |        |        |  :o:  |  

@@ -23,3 +23,13 @@ description             | max length  | MAX_TEXT_LENGTH
 
 - One DataSet has only one Region.
 - One DataSet has only one Competition.
+
+## Permissions
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team | :o:     | :o:    |       |  
+Region Directors        | :o:     | :o:    |       |  
+Region Support          | :o:     | :o:    |       |
+Sponsor Contacts        | :o:     | :o:    |       |
+(Public User)           |         |        | :o:   |

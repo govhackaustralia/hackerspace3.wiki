@@ -22,3 +22,29 @@ status                  | values      | sent, pending
 - One Invitation has only one Assignment.
   - the issuing assignment (see relevant event permissions).
 - One Invitation has only one Registration.
+
+## Permissions
+
+### For National Event
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |        |  :o:  |  
+
+### For State Event
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |        |  :o:  |  
+Region Directors        |   :o:   |        |  :o:  |  
+Region Support          |   :o:   |        |  :o:  |  
+
+### For Competition Event
+
+Title                   | Create  | Update | Read  | Destroy
+------------------------|---------|--------|-------|--------
+GovHack Management Team |   :o:   |        |  :o:  |  
+Region Directors        |   :o:   |        |  :o:  |  
+Region Support          |   :o:   |        |  :o:  |  
+Event Hosts             |   :o:   |        |  :o:  |
+Event Support           |   :o:   |        |  :o:  |
