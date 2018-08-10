@@ -29,6 +29,7 @@
 - [Challenge](Challenge)
 - [ChallengeCriterion](ChallengeCriterion)
 - [DataSet](DataSet)
+- [Favourite](Favourite)
 - [Criterion](Criterion)
 - [ChallengeJudgement](ChallengeJudgement)
 - [PeoplesJudgement](PeoplesJudgement)
