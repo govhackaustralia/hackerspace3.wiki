@@ -44,8 +44,8 @@ data_set_url            | max length  | MAX_URL_LENGTH
 
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
+GovHack Management Team |         |   :o:  |       |
 Competition Director    |         |   :o:  |       |  
-(Public User)           |         |        |  :o:  |
 
 ### Remaining
 

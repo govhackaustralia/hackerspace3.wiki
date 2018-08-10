@@ -76,17 +76,6 @@ video_url               | max length  | MAX_URL_LENGTH
 
 ## Permissions
 
-### For Event Type Connection
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |       |  
-Region Directors        |   :o:   |   :o:  |       |  
-Region Support          |   :o:   |   :o:  |       |  
-(Public User)           |         |        |  :o:  |  
-
-### For Event Type Competition
-
 Title                   | Create  | Update | Read  | Destroy
 ------------------------|---------|--------|-------|--------
 GovHack Management Team |   :o:   |   :o:  |       |  
@@ -94,11 +83,4 @@ Region Directors        |   :o:   |   :o:  |       |
 Region Support          |   :o:   |   :o:  |       |  
 Event Hosts             |         |   :o:  |       |  
 Event Support           |         |   :o:  |       |  
-(Public User)           |         |        |  :o:  |  
-
-### For the Event Type National
-
-Title                   | Create  | Update | Read  | Destroy
-------------------------|---------|--------|-------|--------
-GovHack Management Team |   :o:   |   :o:  |       |  
 (Public User)           |         |        |  :o:  |  

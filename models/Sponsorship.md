@@ -24,6 +24,7 @@ approved            | boolean (default: false)
 ### Sponsorable Types
 
 - Region
+- Challenge
 
 ## Permissions
 
