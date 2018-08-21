@@ -7,7 +7,7 @@ Attribute        | Type
 -----------------|---------
 id               | integer
 challenge_id     | integer
-criteria_id      | integer
+criterion_id     | integer
 description      | text
 
 ## Validations

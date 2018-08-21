@@ -6,8 +6,9 @@ Attribute        | Type
 -----------------|---------
 id               | integer
 competition_id   | integer
-description      | text
 category         | string
+name             | integer
+description      | text
 
 ## Validations
 
@@ -15,6 +16,7 @@ Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 category                | values      | people's choice, regional challenge
 description             | max length  | MAX_TEXT_LENGTH
+name                    | presence    | true
 
 ## Associations
 
