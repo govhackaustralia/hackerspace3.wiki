@@ -1,6 +1,4 @@
-# Registration
-
-- [ ] Deadline - Stage 1
+To record a guest's attendance at an event.
 
 ## DB Table Schema
 

@@ -1,5 +1,3 @@
-- [ ] Deadline - Stage 1
-
 To record region information and act as placeholder to define relationships
 between entities.
 

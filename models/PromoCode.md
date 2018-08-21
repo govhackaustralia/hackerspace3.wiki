@@ -1,4 +1,4 @@
-# PromoCode
+To record a code to use at an event signup.
 
 ## DB Table Schema
 

@@ -1,5 +1,3 @@
-- [ ] Deadline - Stage 1
-
 To hold information on organisations sponsoring competition regions.
 
 ## DB Table Schema

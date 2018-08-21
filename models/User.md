@@ -1,5 +1,3 @@
-- [ ] Deadline - Stage 1
-
 To manage all the information associated with an authenticated user.
 
 ## DB Table Schema

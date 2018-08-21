@@ -1,5 +1,3 @@
-- [ ] Deadline - Stage 1
-
 To denote the positions and permissions of different users on the platform.
 
 ## DB Table Schema

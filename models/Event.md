@@ -1,5 +1,3 @@
-- [ ] Deadline - Stage 1
-
 To manage information concerning all competition events.
 
 ## DB Table Schema

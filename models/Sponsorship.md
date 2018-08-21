@@ -1,5 +1,3 @@
-- [ ] Deadline - Stage 1
-
 To detail a Sponsor's patronage of a particular region.
 
 ## DB Table Schema

@@ -1,5 +1,3 @@
-- [ ] Deadline - Stage 1
-
 To store information pertaining to a competition and act as record of
 steak holder participation by serving as a point of assignment that can be read
 on the whole platform.
