@@ -23,6 +23,10 @@ source_code_url         | max length  | MAX_URL_LENGTH
 video_url               | max length  | MAX_URL_LENGTH
 homepage_url            | max length  | MAX_URL_LENGTH
 
+### Policies
+
+@Cruion Should team_name's be unique?
+
 ## Associations
 
 - One Project has only one TeamProject
