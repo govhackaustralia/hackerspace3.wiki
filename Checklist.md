@@ -19,7 +19,7 @@ next to them.
 - [x] Public users must be able to browse events.
 - [x] Public users must be able to browse data.
 - [ ] Public users must be able to search/sort/filter data by name/region/description.
-* Public users must be able to register to attend National Events with a promo code.
+- [ ] Public users must be able to register to attend National Events with a promo code.
 - [ ] Public users must be able to download CSV non sensitive versions of all projects.
 - [ ] Public users must be able to download CSV non sensitive versions of all challenges.
 - [ ] Public users must be able to download CSV non sensitive versions of all datasets.
@@ -42,8 +42,8 @@ next to them.
 - [ ] Authenticated users must be able to download CSV non sensitive versions of all event locations.
 - [x] Authenticated users must be able to register to attend an Event Location.
 - [x] Authenticated users must be able to register to attend State Events with or without an invitation.
-* Authenticated users must be able to register to attend National Events with an invitation.
-* Authenticated users must be able to register to attend National Events with a promo code.
+- [ ] Authenticated users must be able to register to attend National Events with an invitation.
+- [ ] Authenticated users must be able to register to attend National Events with a promo code.
 - [x] Authenticated users must be able to unregister from attending an event.
 - [x] Authenticated users must be able to register to attend multiple events.
 - [x] Authenticated users must be able to waitlist to attend an event if it is a capacity.
@@ -68,31 +68,31 @@ Note regarding must in following: the system must allow it however unless requir
   - [x] Can be contacted by GovHack.
   - [x] Consent to be added to the GovHack mailing list.
 - [x] Accounts must record t-shirt size.
-* Accounts must record bank details.
-* Accounts must not ask for bank details unless triggered by GovHack Management Team.
-* Accounts must be able to be set to ask for bank details by GovHack Management Team.
-* Accounts must record travel information.
-   * Full legal name
-   * Departure Airport
-   * Flight Preference
-   * Room Share Preferences
-* Accounts must not ask for travel information unless triggered by GovHack Management Team.
-* Accounts must be able to be set to ask for travel information by GovHack Management Team.
+- [ ] Accounts must record bank details.
+- [ ] Accounts must not ask for bank details unless triggered by GovHack Management Team.
+- [ ] Accounts must be able to be set to ask for bank details by GovHack Management Team.
+- [ ] Accounts must record travel information.
+   - [ ] Full legal name
+   - [ ] Departure Airport
+   - [ ] Flight Preference
+   - [ ] Room Share Preferences
+- [ ] Accounts must not ask for travel information unless triggered by GovHack Management Team.
+- [ ] Accounts must be able to be set to ask for travel information by GovHack Management Team.
 
 ## Increased Privileges
 
 - [x] Accounts can be marked as GovHack Management Team.
 - [x] Accounts can be marked as GovHack Volunteers.
 - [x] Accounts can be marked as Sponsor Contacts.
-* Accounts can be marked as Judges.
+- [x] Accounts can be marked as Judges.
 - [x] Accounts can be marked as Sponsorship Director.
 - [x] Accounts can be marked as Competition Director.
-* Accounts can be marked as Chief Judge.
+- [x] Accounts can be marked as Chief Judge.
 - [x] Accounts can be marked as Region Directors.
 - [x] Accounts can be marked as Region Support.
 - [x] Accounts can be marked as Event Host.
 - [x] Accounts can be marked as Event Support.
-- [ ] Accounts can have Increased Permissions removed.
+- [x] Accounts can have Increased Permissions removed.
 
 ## Projects
 Note regarding must in following: the system must allow it however unless required, the field is not mandatory for users to save the project.
@@ -129,23 +129,24 @@ Note regarding must in following: the system must allow it however unless requir
 - [ ] Projects must be able to be updated until the competition closes.
 - [x] Projects must store all history of updates.
 - [x] Projects must store all edit times.
-- [ ] Projects must store all accounts that edit the project.
+- [x] Projects must store all accounts that edit the project.
 
 ## Teams
 Note regarding must in following: the system must allow it however unless required, the field is not mandatory for users to save the team.
 
 - [x] Teams must have a name. Required.
 - [x] Teams must have between 1 and 10 members. Required.
-   * The person creating the team is automatically part of the team.
-   * Not publically viewable.
+   - [x] The person creating the team is automatically part of the team.
+   - [x] Not publically viewable.
 - [x] Team members must be able to provisionally add new members by email address.
 - [x] If no user is associated with the email address, the address will still be stored in case a user account is registered with this email address in the future.
-- [ ] Provisional team members must accept being part of the team before they are added to the team and able to edit the project.
-- [ ] Team members must be able to remove themselves from a team.
-- [ ] Teams must be able to nominate one member of the team as Team Captain. Required.
+- [x] Provisional team members must accept being part of the team before they are added to the team and able to edit the project.
+- [x] Team members must be able to remove themselves from a team.
+- [x] Teams must be able to nominate one member of the team as Team Captain. Required.
 - [x] Details of the team members are pulled from their user account.
 
 ## Regions
+
 - [x] Regions must be able to be created only by GovHack Management Team.
 - [x] Regions must be able to be edited only by GovHack Management Team.
 - [x] Regions must have a Name. Required.
@@ -175,7 +176,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Challenges must have dataset field URLs.
 - [x] Challenges must have an eligibility criteria description.
 - [x] Challenges must have a Sponsor(s).
-* Challenges must be able to be assigned Judges.
+- [x] Challenges must be able to be assigned Judges.
 
 ## Sponsors
 
@@ -237,7 +238,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Event Locations must have catering information.
 - [x] Event Locations must have geographical (Lat/Long) information.
 - [x] Accounts with edit permissions must be able to view registered attending accounts.
-* Accounts with edit permissions must be able to contact registered attending accounts.
+- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
 - [x] Accounts with edit permissions must be able to add attendees without accounts.
 - [x] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
 
@@ -268,62 +269,63 @@ Note regarding must in following: the system must allow it however unless requir
    * Invitations Only
 
 - [x] Accounts with edit permissions must be able to view registered attending accounts.
-* Accounts with edit permissions must be able to contact registered attending accounts.
-* Accounts with edit permissions must be able to invite accounts.
+- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
+- [ ] Accounts with edit permissions must be able to invite accounts.
 - [x] Accounts with edit permissions must be able to add attendees without accounts.
 
-* Accounts must not be able to be registered to attend if the attendees is at capacity. Instead they will be waitlisted.
+- [ ] Accounts must not be able to be registered to attend if the attendees is at capacity. Instead they will be waitlisted.
 
 ## National Events (Red Carpet Awards)
 
-* National Events must be able to be created by GovHack Management Team.
-* National Events must be able to be edited by GovHack Management Team.
+- [x] National Events must be able to be created by GovHack Management Team.
+- [x] National Events must be able to be edited by GovHack Management Team.
 
-* National Events must have a name. Required.
-* National Events must have a Region.
-* National Events must have a date.
-* National Events must have an address.
-* National Events must have accessibility information.
-* National Events must have youth support information.
-* National Events must have a capacity.
-* National Events must have parking information.
-* National Events must have public transport information.
-* National Events must have hours of operation information.
-* National Events must have catering information.
-* National Events must have geographical (Lat/Long) information.
-* National Events must have flight options to.
-* National Events must have flight options from.
+- [x] National Events must have a name. Required.
+- [x] National Events must have a Region.
+- [x] National Events must have a date.
+- [x] National Events must have an address.
+- [x] National Events must have accessibility information.
+- [x] National Events must have youth support information.
+- [x] National Events must have a capacity.
+- [x] National Events must have parking information.
+- [x] National Events must have public transport information.
+- [x] National Events must have hours of operation information.
+- [x] National Events must have catering information.
+- [x] National Events must have geographical (Lat/Long) information.
+- [ ] National Events must have flight options to.
+- [ ] National Events must have flight options from.
 
-* Accounts with edit permissions must be able to view registered attending accounts.
-* Accounts with edit permissions must be able to contact registered attending accounts.
-* Accounts with edit permissions must be able to invite accounts.
-* Accounts with edit permissions must be able to add attendees without accounts.
+- [x] Accounts with edit permissions must be able to view registered attending accounts.
+- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
+- [ ] Accounts with edit permissions must be able to invite accounts.
+- [x] Accounts with edit permissions must be able to add attendees without accounts.
 
-* Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
+- [x] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
 
 ## Judging Criteria
 
-* Judging Criteria must be able to be created by GovHack Management Team.
-* Judging Criteria must be able to be created by Competition Director.
-* Judging Criteria must be able to be created by Chief Judge.
-* Judging Criteria must be able to be edited by GovHack Management Team.
-* Judging Criteria must be able to be edited by Competition Director.
-* Judging Criteria must be able to be edited by Chief Judge.
-* There must be multiple Judging Criteria.
+- [x] Judging Criteria must be able to be created by GovHack Management Team.
+- [x] Judging Criteria must be able to be created by Competition Director.
+- [ ] Judging Criteria must be able to be created by Chief Judge.
+- [x] Judging Criteria must be able to be edited by GovHack Management Team.
+- [x] Judging Criteria must be able to be edited by Competition Director.
+- [ ] Judging Criteria must be able to be edited by Chief Judge.
+- [x] There must be multiple Judging Criteria.
 
 ## Judging
 
-* Authenticated accounts associated with a project must be able to judge all projects.
-* Judges of Challenges must be able to judge all projects that entered their Challenge.
-* Projects must be able to be marked as eligible.
-* Projects must be able to be judged on each of the Judging Criteria leaving a score of between 1 (lowest) to 10 (highest).
-* Projects must be given a final score which is the sum of all scores for an individual judge.
-* Authenticated accounts and Judges judging a project must be displayed separately.
-* Judging for different Challenges must be displayed separately.
-* Judging of Authenticated accounts must be averaged across all Judging.
-* Judging of each Challenge must be averaged across all Judging by that Challenge’s Judges.
-* Projects must be ranked under each Challenge by their final score which is viewable by Judges.
-* Projects must be ranked under each Challenge by their final score which is viewable by accounts with edit permissions for the Challenge.
+- [x] Authenticated accounts associated with a project must be able to judge all projects.
+- [x] Judges of Challenges must be able to judge all projects that entered their Challenge.
+- [ ] Projects must be able to be marked as eligible.
+  - @Cruion - what should be the default.
+- [x] Projects must be able to be judged on each of the Judging Criteria leaving a score of between 1 (lowest) to 10 (highest).
+- [x] Projects must be given a final score which is the sum of all scores for an individual judge.
+- [x] Authenticated accounts and Judges judging a project must be displayed separately.
+- [x] Judging for different Challenges must be displayed separately.
+- [ ] Judging of Authenticated accounts must be averaged across all Judging.
+- [x] Judging of each Challenge must be averaged across all Judging by that Challenge’s Judges.
+- [x] Projects must be ranked under each Challenge by their final score which is viewable by Judges.
+- [x] Projects must be ranked under each Challenge by their final score which is viewable by accounts with edit permissions for the Challenge.
 
 ## Competition
 
@@ -333,7 +335,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] The Competition must be able to have ending times.
 - [x] The Competition must be able to have five checkpoint times.
 
-- [ ] Each checkpoint time must be associated with a projects challenge time slot.
+- [x] Each checkpoint time must be associated with a projects challenge time slot.
 - [ ] Once a checkpoint occurs (with timezone offset) in a region, Challenges in the time slot must be publicly viewable on the Project.
 - [ ] Once a checkpoint occurs (with timezone offset) in a region, Projects that have entered a Challenge in that time slot must be publicly viewable on the Challenge.
 

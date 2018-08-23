@@ -5,8 +5,8 @@ To record the favourite data sets of each user.
 Attribute        | Type
 -----------------|---------
 id               | integer
-user_id          | integer
-data_set_id      | integer
+assignment_id    | integer
+team_id          | integer
 
 ## Associations
 
