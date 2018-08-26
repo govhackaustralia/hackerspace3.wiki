@@ -8,12 +8,16 @@ Attribute  | Type
 -----------|-----
 id         | integer
 year       | integer
+start_time | date_time
+end_time   | date_time
 
 ## Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 year                    | validity    | DateTime
+start_time              | validity    | DateTime
+end_time                | validity    | DateTime
 
 ## Associations
 

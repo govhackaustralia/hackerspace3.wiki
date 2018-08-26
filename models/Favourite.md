@@ -10,5 +10,5 @@ team_id          | integer
 
 ## Associations
 
-- One Favourite has only one User
-- One Favourite has only one DataSet
+- One Favourite has only one Assignment
+- One Favourite has only one Team

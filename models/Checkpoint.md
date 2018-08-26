@@ -2,17 +2,22 @@ To store information on the deadlines for Competition Challenges.
 
 ## DB Table Schema
 
-Attribute      | Type
----------------|---------
-id             | integer
-competition_id | integer
-end_time       | date-time
+Attribute               | Type
+------------------------|---------
+id                      | integer
+competition_id          | integer
+name                    | string
+end_time                | date-time
+max_regional_challenges | integer
+max_national_challenges | integer
 
 ## Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
 end_time                | validity    | DateTime
+max_regional_challenges | min         | 1
+max_national_challenges | min         | 1
 
 ## Associations
 
