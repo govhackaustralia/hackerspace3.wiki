@@ -15,31 +15,31 @@ next to them.
 - [x] Public users must be able to login to accounts using an email and password.
 - [x] Public users must be able to browse published projects.
 - [x] Public users must be able to browse challenges.
-- [ ] Public users must be able to search/sort/filter/browse projects by location/challenge/title.
+- [x] Public users must be able to search/sort/filter/browse projects by location/challenge/title.
 - [x] Public users must be able to browse events.
 - [x] Public users must be able to browse data.
-- [ ] Public users must be able to search/sort/filter data by name/region/description.
+- [x] Public users must be able to search/sort/filter data by name/region/description.
 - [ ] Public users must be able to register to attend National Events with a promo code.
-- [ ] Public users must be able to download CSV non sensitive versions of all projects.
-- [ ] Public users must be able to download CSV non sensitive versions of all challenges.
-- [ ] Public users must be able to download CSV non sensitive versions of all datasets.
-- [ ] Public users must be able to download CSV non sensitive versions of all event locations.
+- [x] Public users must be able to download CSV non sensitive versions of all projects.
+- [x] Public users must be able to download CSV non sensitive versions of all challenges.
+- [x] Public users must be able to download CSV non sensitive versions of all datasets.
+- [x] Public users must be able to download CSV non sensitive versions of all event locations.
 
 ## Authenticated users
 
 - [x] Authenticated users must be able to manage their account.
 - [x] Authenticated users must be able to browse published projects.
 - [x] Authenticated users must be able to browse challenges.
-- [ ] Authenticated users must be able to search/sort/filter/browse projects by location/challenge/title/favourite.
+- [x] Authenticated users must be able to search/sort/filter/browse projects by location/challenge/title/favourite.
 - [x] Authenticated users must be able to browse events.
 - [x] Authenticated users must be able to browse data.
-- [ ] Authenticated users must be able to search/sort/filter data by name/region/description.
-- [ ] Authenticated users must be able to favourite a project.
-- [ ] Authenticated users must be able to unfavourite a project.
-- [ ] Authenticated users must be able to download CSV non sensitive versions of all projects.
-- [ ] Authenticated users must be able to download CSV non sensitive versions of all challenges.
-- [ ] Authenticated users must be able to download CSV non sensitive versions of all datasets.
-- [ ] Authenticated users must be able to download CSV non sensitive versions of all event locations.
+- [x] Authenticated users must be able to search/sort/filter data by name/region/description.
+- [x] Authenticated users must be able to favourite a project.
+- [x] Authenticated users must be able to unfavourite a project.
+- [x] Authenticated users must be able to download CSV non sensitive versions of all projects.
+- [x] Authenticated users must be able to download CSV non sensitive versions of all challenges.
+- [x] Authenticated users must be able to download CSV non sensitive versions of all datasets.
+- [x] Authenticated users must be able to download CSV non sensitive versions of all event locations.
 - [x] Authenticated users must be able to register to attend an Event Location.
 - [x] Authenticated users must be able to register to attend State Events with or without an invitation.
 - [ ] Authenticated users must be able to register to attend National Events with an invitation.
@@ -48,7 +48,6 @@ next to them.
 - [x] Authenticated users must be able to register to attend multiple events.
 - [x] Authenticated users must be able to waitlist to attend an event if it is a capacity.
 - [x] Authenticated users must be able to logout.
-
 
 ## Accounts
 Note regarding must in following: the system must allow it however unless required, the field is not mandatory for users to save the account.
@@ -103,10 +102,10 @@ Note regarding must in following: the system must allow it however unless requir
    * Upload an image that best shows off your project. We’ll use this on our website, in any promotional materials and at the awards night - so choose well and provide a high-resolution image.
 - [x] Projects must have a description.
    * Tell us about your project - why did you choose to build it, what does it do, who is it for, et cetera.
-- [ ] Project description must be written using Markdown.
+- [x] Project description must be written using Markdown.
 - [x] Projects must have a data story.
    * Tell us about the data that you have reused and how you have reused it.
-- [ ] Project data story must be written using Markdown.
+- [x] Project data story must be written using Markdown.
 - [x] Projects must have a team.
 - [x] Projects must be able to list datasets used.
    * Name and URL of 1 or more datasets used.
@@ -340,6 +339,10 @@ Note regarding must in following: the system must allow it however unless requir
 - [ ] Once a checkpoint occurs (with timezone offset) in a region, Projects that have entered a Challenge in that time slot must be publicly viewable on the Challenge.
 
 - [ ] The Competition page must show popularity of Challenges.
+
+## Extras
+
+- [ ] Can you make it that GovHack Management Team can add challenges for projects after the checkpoint has expired
 
 ## Future Considerations
 The following are OUT OF SCOPE however should be noted.
