@@ -97,8 +97,8 @@ Note regarding must in following: the system must allow it however unless requir
 Note regarding must in following: the system must allow it however unless required, the field is not mandatory for users to save the project.
 
 - [x] Projects must have a title. Required.
-- [ ] Projects must have a thumbnail image.
-- [ ] Projects must have a high resolution image.
+- [x] Projects must have a thumbnail image.
+- [x] Projects must have a high resolution image.
    * Upload an image that best shows off your project. We’ll use this on our website, in any promotional materials and at the awards night - so choose well and provide a high-resolution image.
 - [x] Projects must have a description.
    * Tell us about your project - why did you choose to build it, what does it do, who is it for, et cetera.
@@ -117,15 +117,15 @@ Note regarding must in following: the system must allow it however unless requir
    * Ranked Checkboxes generated from region and national challenge lists.
 - [x] Projects must have up to five national region challenges enter.
    * Ranked Checkboxes generated from region and national challenge lists.
-- [ ] Projects must only be able to add a challenge to a ranked slot if the associated checkpoint in The Competition has not occurred.
-- [ ] Projects must be able to remove a challenge after the associated checkpoint in The Competition has occurred.
+- [x] Projects must only be able to add a challenge to a ranked slot if the associated checkpoint in The Competition has not occurred.
+- [x] Projects must be able to remove a challenge after the associated checkpoint in The Competition has occurred.
 - [x] For each challenge, projects must have a justification for why their entry meets the requirements of the challenge.
    * Not publically viewable.
 - [x] Projects must have a source code URL.
 - [x] Projects must have a video URL.
 - [x] Projects must have a homepage URL
 - [x] Projects must be able to be updated by any member of the team.
-- [ ] Projects must be able to be updated until the competition closes.
+- [x] Projects must be able to be updated until the competition closes.
 - [x] Projects must store all history of updates.
 - [x] Projects must store all edit times.
 - [x] Projects must store all accounts that edit the project.
@@ -164,13 +164,13 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Challenges must be able to be edited by GovHack Management Team.
 - [x] Challenges must be able to be edited by Region Directors.
 - [x] Challenges must be able to be edited by the Competition Director.
-- [ ] Challenges must be able to be approved for publication by GovHack Management Team.
-- [ ] Challenges must be able to be approved for publication by the Competition Director.
+- [x] Challenges must be able to be approved for publication by GovHack Management Team.
+- [x] Challenges must be able to be approved for publication by the Competition Director.
 - [x] Challenges must have a name.
 - [x] Challenges must have a Region.
 - [x] Challenges must have a short description.
 - [x] Challenges must have a long description.
-- [ ] Challenges must have a image.
+- [x] Challenges must have a image.
 - [x] Challenges must have a video URL.
 - [x] Challenges must have dataset field URLs.
 - [x] Challenges must have an eligibility criteria description.
@@ -186,8 +186,8 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Sponsors must be able to be edited by Region Directors.
 - [x] Sponsors must be able to be edited by Sponsorship Director.
 - [x] Sponsors must be able to be edited by Sponsor Contacts.
-- [ ] Sponsors must be able to be approved for publication by GovHack Management Team.
-- [ ] Sponsors must be able to be approved for publication by Sponsorship Director.
+- [x] Sponsors must be able to be approved for publication by GovHack Management Team.
+- [x] Sponsors must be able to be approved for publication by Sponsorship Director.
 - [x] Sponsors must have a name.
 - [x] Sponsors must have a logo.
 - [x] Sponsors must be able to be assigned Sponsor Contacts.
@@ -272,7 +272,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [ ] Accounts with edit permissions must be able to invite accounts.
 - [x] Accounts with edit permissions must be able to add attendees without accounts.
 
-- [ ] Accounts must not be able to be registered to attend if the attendees is at capacity. Instead they will be waitlisted.
+- [x] Accounts must not be able to be registered to attend if the attendees is at capacity. Instead they will be waitlisted.
 
 ## National Events (Red Carpet Awards)
 
@@ -305,10 +305,10 @@ Note regarding must in following: the system must allow it however unless requir
 
 - [x] Judging Criteria must be able to be created by GovHack Management Team.
 - [x] Judging Criteria must be able to be created by Competition Director.
-- [ ] Judging Criteria must be able to be created by Chief Judge.
+- [x] Judging Criteria must be able to be created by Chief Judge.
 - [x] Judging Criteria must be able to be edited by GovHack Management Team.
 - [x] Judging Criteria must be able to be edited by Competition Director.
-- [ ] Judging Criteria must be able to be edited by Chief Judge.
+- [x] Judging Criteria must be able to be edited by Chief Judge.
 - [x] There must be multiple Judging Criteria.
 
 ## Judging
@@ -316,7 +316,6 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Authenticated accounts associated with a project must be able to judge all projects.
 - [x] Judges of Challenges must be able to judge all projects that entered their Challenge.
 - [ ] Projects must be able to be marked as eligible.
-  - @Cruion - what should be the default.
 - [x] Projects must be able to be judged on each of the Judging Criteria leaving a score of between 1 (lowest) to 10 (highest).
 - [x] Projects must be given a final score which is the sum of all scores for an individual judge.
 - [x] Authenticated accounts and Judges judging a project must be displayed separately.
