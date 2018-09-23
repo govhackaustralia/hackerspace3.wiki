@@ -109,6 +109,8 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Projects must have a team.
 - [x] Projects must be able to list datasets used.
    * Name and URL of 1 or more datasets used.
+- [x] DataSets must attempt to auto populate name and description from CKAN API.
+  - [x] Pre Populate but should still be able to edit.
 - [x] Projects must have a Region. Required.
    * Automatically filled based on team member make up. Where differences - give choice between.
 - [x] Projects must have a Event Location. Required.
@@ -130,6 +132,10 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Projects must store all edit times.
 - [x] Projects must store all accounts that edit the project.
 
+## Extras
+
+- [x] Changes Project section so url says teams rather than projects.
+
 ## Teams
 Note regarding must in following: the system must allow it however unless required, the field is not mandatory for users to save the team.
 
@@ -138,11 +144,25 @@ Note regarding must in following: the system must allow it however unless requir
    - [x] The person creating the team is automatically part of the team.
    - [x] Not publically viewable.
 - [x] Team members must be able to provisionally add new members by email address.
-- [x] If no user is associated with the email address, the address will still be stored in case a user account is registered with this email address in the future.
-- [x] Provisional team members must accept being part of the team before they are added to the team and able to edit the project.
+- [x] If no user is associated with the email address, the address will still
+      be stored in case a user account is registered with this email address in the future.
+- [x] Provisional team members must accept being part of the team before they  
+      are added to the team and able to edit the project.
 - [x] Team members must be able to remove themselves from a team.
 - [x] Teams must be able to nominate one member of the team as Team Captain. Required.
 - [x] Details of the team members are pulled from their user account.
+
+### Extras
+
+- [x] Same as challenges 'come back at x'
+- [x] Have another look at team creation.
+- [x] Remove team creation from event sign up
+- [x] Make sure only challenges able to join are ones where team members an signed on.
+- [x] a flag for participants to indicate if the team is a youth team. Boolean.
+  Is your team a youth team (made up by at least 75% people aged under 18 years old)?
+- [x] Team needs to have own urls.
+- [ ] Teams Public CSV add [TeamDataSet - URLs, Challenge Names], Team Member
+      Count, URL for Project Page (And every page on other csvs).
 
 ## Regions
 
@@ -177,6 +197,25 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Challenges must have a Sponsor(s).
 - [x] Challenges must be able to be assigned Judges.
 
+### Extras
+
+- [x] Team can only enter challenges in their regions.
+- [x] Teams can only link to an  event in their regions where they have at
+    least one member.
+- [x] Need extra picture for pdf
+- [x] need extra asset for pdf.
+- [x] show challenge page always but have 'come back at x'.
+- [x] a challenge can be entered at any checkpoint a team can only enter the
+    same challenge once
+- [x] Challenges index - National Challenges at top, Regional by Alphabetical
+    order after that.
+- [x] Challenge Page - Should have all the data sets that it has linked.
+- [x] Entries need to be on challenge page as well.
+- [x] take checkpoint out of team entry on public team page display, remove
+    checkpoint and region/national headings.
+- [x] Admin Region page should show brief summary of challenge judgements
+    before going into. Challenge No Judgements over number of judges.
+
 ## Sponsors
 
 - [x] Sponsors must be able to be created by GovHack Management Team.
@@ -194,6 +233,9 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Sponsors must have a description.
 - [x] Sponsors must have a URL.
 
+### Extras
+- [x] Images need to go to sponsor page when clicked on.
+
 ## DataSets
 
 - [x] DataSets must be able to be created by GovHack Management Team.
@@ -208,7 +250,20 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] DataSets must have a name.
 - [x] DataSets must have a description.
 - [x] DataSets must have a Region.
-- [ ] DataSets must attempt to auto populate name and description from CKAN API.
+- [x] DataSets must attempt to auto populate name and description from CKAN API.
+  - [x] Pre Populate but should still be able to edit.
+
+  https://data.gov.au/dataset/slq-consultancies
+  https://data.gov.au/api/3/action/package_show?id=slq-consultancies
+  data.result.title = name
+  data.result.notes = description
+
+- [ ] CSV for Public Datasets, Team's that used dataset count, and project name.
+
+### Extras
+
+- [x] On Show Page match URL's and display projects that have utilised the dataset.
+- [x] DataSets index should be sorted by region and then by alphabet.
 
 ## Event Locations
 
@@ -240,6 +295,11 @@ Note regarding must in following: the system must allow it however unless requir
 - [ ] Accounts with edit permissions must be able to contact registered attending accounts.
 - [x] Accounts with edit permissions must be able to add attendees without accounts.
 - [x] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
+
+### Extras
+
+- [x] A count on the events page that shows total registration for all Competition events.
+- [x] Way to un publish events.
 
 ## State Events (Connections / Awards)
 
@@ -315,15 +375,29 @@ Note regarding must in following: the system must allow it however unless requir
 
 - [x] Authenticated accounts associated with a project must be able to judge all projects.
 - [x] Judges of Challenges must be able to judge all projects that entered their Challenge.
-- [ ] Projects must be able to be marked as eligible.
+- [x] Projects must be able to be marked as eligible.
 - [x] Projects must be able to be judged on each of the Judging Criteria leaving a score of between 1 (lowest) to 10 (highest).
 - [x] Projects must be given a final score which is the sum of all scores for an individual judge.
 - [x] Authenticated accounts and Judges judging a project must be displayed separately.
 - [x] Judging for different Challenges must be displayed separately.
-- [ ] Judging of Authenticated accounts must be averaged across all Judging.
+- [x] Judging of Authenticated accounts must be averaged across all Judging.
 - [x] Judging of each Challenge must be averaged across all Judging by that Challenge’s Judges.
 - [x] Projects must be ranked under each Challenge by their final score which is viewable by Judges.
 - [x] Projects must be ranked under each Challenge by their final score which is viewable by accounts with edit permissions for the Challenge.
+
+- [x] Peoples choice summary, broken up into tables by region where team is based.,
+    no. of people who have judged, mean, mode, medium.
+- [x] Popup in table that show all the individual peoples cards.
+
+### Extras
+
+- [x] eligibility based on have have data_story? video? and source_code_url
+- [x] eligibility can change when updated.
+- [x] Only team members with a published project and GovHack Volunteers.
+- [y] Have a column on projects that shows what you voted and the score.
+- [x] Just can't vote on your own projects.
+- [x] a window popup on the public project for peoples choice and judges to vote.
+- [x] make sure judges can mark teams eligibility.
 
 ## Competition
 
@@ -334,14 +408,64 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] The Competition must be able to have five checkpoint times.
 
 - [x] Each checkpoint time must be associated with a projects challenge time slot.
-- [ ] Once a checkpoint occurs (with timezone offset) in a region, Challenges in the time slot must be publicly viewable on the Project.
-- [ ] Once a checkpoint occurs (with timezone offset) in a region, Projects that have entered a Challenge in that time slot must be publicly viewable on the Challenge.
+- [x] Once a checkpoint occurs (with timezone offset) in a region, Challenges
+    in the time slot must be publicly viewable on the Project.
+- [x] Once a checkpoint occurs (with timezone offset) in a region, Projects that have entered a Challenge in that time slot must be publicly viewable on the Challenge.
+- [x] Make sure that someone can't sneakily enter themselves into a passed checkpoint.
+- [x] Make sure that unpublishing teams will take them off the public screens.
+- [x] After Competition end teams should not be able to access the team management area.
+- [x] Reinspect Time.now to see if there is anything that could cause trouble.
+- [x] People's choice and challenge judging are different periods.
 
-- [ ] The Competition page must show popularity of Challenges.
+### Extras
 
-## Extras
+- [x] Can you make it that GovHack Management Team can add challenges for projects after the checkpoint has expired
+- [x] Admin need to be able to revert back to a previous version of the project.
+- [x] The Competition page must show popularity of Challenges.
+- [x] on challenges page. - /challenge-dashboard static page. QLD |  NSW (alpha - sort)
+  National Challenges (No. entries - sort) put is a json
+- [x] Should record opening and closing times of people choice and challenge
+  judgement to restrict access.
+- [x] Should show teams based on name.
+- [x] Should show based on where event is ???
+- [x] challenge and projects should not show on the website till comp start.
+  and when they do only the regions that are in the relevant time.
+- [ ] Find a way to stop the logger logging e-mails.
 
-- [ ] Can you make it that GovHack Management Team can add challenges for projects after the checkpoint has expired
+- [ ] [Check Paper.]
+- [ ] Check that people are able to be e-mailed before sending invites.
+- [ ] Person can be sent multiple invites but does not create additional
+    registrations.
+- [ ] Check box not to send to people if they are already attending.
+- [ ] Fix the issue increasing capacity and moving people off the waitlist.
+
+- [ ] Projects should be identified as 'winners', 'runners up', and
+      'honourable mentions' for challenges (no limit on any category)
+- [ ] Add 'Would you like money' emails, requesting bank details, to go to
+      team leader of the teams invited to the events.
+- [ ] New Form - for entering bank details. BSB, ACC#, Acc Name, BankName/Branch.
+- [ ] Send e-mail to finance@govhack.org when complete listing
+  - Competitor Name
+  - team
+  - any challenges that they have won.
+  - bank details.
+  - Link to view all this information on the hackerspace.
+- [ ] New 'Winner' assignment needed (probably),
+- [ ] region specific times as to when to request banking details. and to show
+that teams have won.
+- [ ] e-mails render markdown / or send raw markdown for plaintext.
+
+## Later
+
+- [ ] Golden Tickets holders get flights paid for, and can be transferred to
+another team member.
+- [ ] Option to send e-mails to people registered in the event.
+- [ ] Code of conduct needs to be agreed to by all existing and new users.
+- [ ] For new users, this is a checkbox on the terms and conditions.
+- [ ] For existing users banner message and inability to register for new events
+  till code of conduct agreed to.
+- [ ] implement static terms and conditions in the footer
+- [ ] Have option to include judges in peoples choice count on separate endpoint.
 
 ## Future Considerations
 The following are OUT OF SCOPE however should be noted.
