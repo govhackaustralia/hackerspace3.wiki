@@ -1,27 +1,24 @@
-A way to keep track of e-mail invites sent to an Event Registration.
+A way to record Correspondence requests.
 
 ## DB Table Schema
 
 Attribute     | Type
 --------------|---------
 id            | integer
-issuer_id     | integer
-attendance_id | integer
-status        | string
-email         | text
+bulk_mail_id  | integer
+team_id       | integer
+request_type  | string
 
 ## Validations
 
 Attribute               | Constraint  | Value
 ------------------------|-------------|----------
-email                   | max length  | MAX_TEXT_LENGTH
-status                  | values      | sent, pending
+request_type            | values      | none, leader, all
 
 ## Associations
 
-- One Invitation has only one Assignment.
-  - the issuing assignment (see relevant event permissions).
-- One Invitation has only one Registration.
+- One MailOrder belongs to a BulkMail.
+- One MailOrder belongs to a Team.
 
 ## Permissions
 
