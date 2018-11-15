@@ -19,7 +19,6 @@ next to them.
 - [x] Public users must be able to browse events.
 - [x] Public users must be able to browse data.
 - [x] Public users must be able to search/sort/filter data by name/region/description.
-- [ ] Public users must be able to register to attend National Events with a promo code.
 - [x] Public users must be able to download CSV non sensitive versions of all projects.
 - [x] Public users must be able to download CSV non sensitive versions of all challenges.
 - [x] Public users must be able to download CSV non sensitive versions of all datasets.
@@ -43,7 +42,6 @@ next to them.
 - [x] Authenticated users must be able to register to attend an Event Location.
 - [x] Authenticated users must be able to register to attend State Events with or without an invitation.
 - [ ] Authenticated users must be able to register to attend National Events with an invitation.
-- [ ] Authenticated users must be able to register to attend National Events with a promo code.
 - [x] Authenticated users must be able to unregister from attending an event.
 - [x] Authenticated users must be able to register to attend multiple events.
 - [x] Authenticated users must be able to waitlist to attend an event if it is a capacity.
@@ -161,8 +159,8 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] a flag for participants to indicate if the team is a youth team. Boolean.
   Is your team a youth team (made up by at least 75% people aged under 18 years old)?
 - [x] Team needs to have own urls.
-- [ ] Teams Public CSV add [TeamDataSet - URLs, Challenge Names], Team Member
-      Count, URL for Project Page (And every page on other csvs).
+- [ ] Teams Public CSV add [TeamDataSet - URLs, Challenge Names],
+    - [x] Team Member Count, URL for Project Page.
 
 ## Regions
 
@@ -258,7 +256,7 @@ Note regarding must in following: the system must allow it however unless requir
   data.result.title = name
   data.result.notes = description
 
-- [ ] CSV for Public Datasets, Team's that used dataset count, and project name.
+- [x] CSV for Public Datasets, project_name of teams that used data set.
 
 ### Extras
 
@@ -430,35 +428,43 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Should show based on where event is ???
 - [x] challenge and projects should not show on the website till comp start.
   and when they do only the regions that are in the relevant time.
-- [ ] Find a way to stop the logger logging e-mails.
+- [x] Find a way to stop the logger logging e-mails.
+- [x] Fix the issue increasing capacity and moving people off the waitlist.
 
-- [ ] [Check Paper.]
-- [ ] Check that people are able to be e-mailed before sending invites.
-- [ ] Person can be sent multiple invites but does not create additional
+- [ ] Invitations to State Awards
+  - [ ] Options to view all teams that participated in the state's events and
+    options to invite either the whole team or just the captain.
+  - [ ] Bespoke email construction must insert team name and participant
+    display name.
+  - [ ] From a Default Mail but option to input a prefix identifier.
+  - [ ] preview of first e-mail in series.
+  - [ ] Preview of full list of people that the e-mail will go out to.
+  - [ ] Check that people are able to be e-mailed before sending invites.
+  - [ ] Person can be sent multiple invites but does not create additional
     registrations.
-- [ ] Check box not to send to people if they are already attending.
-- [ ] Fix the issue increasing capacity and moving people off the waitlist.
+  - [ ] Check box not to send to people if they are already attending.
+  - [ ] e-mails render markdown / or send raw markdown for plaintext.
+  - [ ] Events Bulk Mails.
+- [ ] Entries should be identified as 'winners', 'runners up', and
+      'honourable mentions' for challenges (no limit on any category).
 
-- [ ] Projects should be identified as 'winners', 'runners up', and
-      'honourable mentions' for challenges (no limit on any category)
 - [ ] Add 'Would you like money' emails, requesting bank details, to go to
       team leader of the teams invited to the events.
-- [ ] New Form - for entering bank details. BSB, ACC#, Acc Name, BankName/Branch.
-- [ ] Send e-mail to finance@govhack.org when complete listing
-  - Competitor Name
-  - team
-  - any challenges that they have won.
-  - bank details.
-  - Link to view all this information on the hackerspace.
-- [ ] New 'Winner' assignment needed (probably),
-- [ ] region specific times as to when to request banking details. and to show
-that teams have won.
-- [ ] e-mails render markdown / or send raw markdown for plaintext.
+  - [ ] New Form - for entering bank details. BSB, ACC#, Acc Name, BankName/Branch.
+  - [ ] Send e-mail to finance@govhack.org when complete listing
+    - Competitor Name
+    - team
+    - any challenges that they have won.
+    - bank details.
+    - Link to view all this information on the hackerspace.
+  - [x] region specific times as to when to request banking details. and to show
+  that teams have won.
 
 ## Later
 
 - [ ] Golden Tickets holders get flights paid for, and can be transferred to
 another team member.
+
 - [ ] Option to send e-mails to people registered in the event.
 - [ ] Code of conduct needs to be agreed to by all existing and new users.
 - [ ] For new users, this is a checkbox on the terms and conditions.
@@ -466,6 +472,28 @@ another team member.
   till code of conduct agreed to.
 - [ ] implement static terms and conditions in the footer
 - [ ] Have option to include judges in peoples choice count on separate endpoint.
+- [ ] Ability for Govhack management team to add delete and update scorecards.
+
+## Wednesday Morning
+
+- Flight Registrations
+  - Individuals New Assignment 'Golden Ticket' to the Competition.
+  - Team 'Golden Ticket' Assignment can be team assignment. (can transfer)
+  - Staff flights - Can be staff assignments.
+- Enter in flights to to national awards.
+  - flight code - description.
+    - JS620 8 Nov 2018 - From Bris to Sydney with Jetstar
+  - From and To.
+- Bulk Email
+  - Team
+  - Individuals
+
+### Still to do
+
+- Optimise Registration Indexes.
+- Constraint so that only one user per registration to an event.
+- Make sure invitations do not appear before event is published.
+- No duplicate correspondences or team/user orders.
 
 ## Future Considerations
 The following are OUT OF SCOPE however should be noted.
