@@ -27,5 +27,8 @@ time_zone       | string
 Attribute       | Type
 ----------------|---------
 id              | integer
+competition_id   | integer
 award_release   | date-time
 super_region    | boolean
+
+AND Remove competition_id from Challenge, DataSet, Event 

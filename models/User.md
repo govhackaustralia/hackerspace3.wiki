@@ -21,11 +21,19 @@ challenge_sponsor_contact_enter   | boolean (default: false)
 my_project_sponsor_contact        | boolean (default: false)
 me_govhack_contact                | boolean (default: false)
 how_did_you_hear                  | text
-[banking_details]                 | [multiple]
-[flight_preferences]              | [multiple]
-[room_share_preferences]          | [multiple]
+accepted_terms_and_conditions     | boolean
+registration_type                 | string
+parent_guardian                   | string
+request_not_photographed          | boolean
+data_cruncher                     | boolean
+coder                             | boolean
+creative                          | boolean
+facilitator                       | boolean
+bsb                               | string
+acc_number                        | string
+acc_name                          | string
+branch_name                       | string
 [devise_attributes]               | [multiple]
-[omniauth_attributes]             | [multiple]
 
 ## Validations
 
