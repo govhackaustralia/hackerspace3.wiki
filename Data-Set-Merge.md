@@ -1,8 +1,6 @@
-# Data Set Merge
+# Current Models
 
-## Current Models
-
-### DataSet
+## DataSet
 
 Attribute        | Type
 -----------------|---------
@@ -13,7 +11,7 @@ name             | string
 url              | string
 description      | text
 
-### TeamDataSet
+## TeamDataSet
 
 Attribute          | Type
 -------------------|---------
@@ -24,7 +22,7 @@ description        | text
 description_of_use | text
 url                | string
 
-### ChallengeDataSet
+## ChallengeDataSet
 
 Attribute          | Type
 -------------------|---------
@@ -32,9 +30,9 @@ id                 | integer
 challenge_id       | integer
 data_set_id        | integer
 
-## Proposed Models
+# Proposed Models
 
-### DataSet
+## DataSet
 
 Attribute        | Type
 -----------------|---------
@@ -43,7 +41,7 @@ name             | string
 url              | string
 description      | text
 
-### Dataship
+## Dataship
 
 Attribute        | Type
 -----------------|---------
@@ -52,7 +50,7 @@ shipable_id      | integer
 shipable_type    | string
 data_set_id      | integer
 
-### DataDescription
+## DataDescription
 
 Attribute        | Type
 -----------------|---------
