@@ -1,8 +1,6 @@
-# User Split
+# Current Models
 
-## Current Models
-
-### User
+## User
 
 Attribute                         | Type
 ----------------------------------|--------------------------
@@ -37,9 +35,9 @@ acc_name                          | string
 branch_name                       | string
 [devise_attributes]               | [multiple]
 
-## Proposed Models
+# Proposed Models
 
-### Placeholder
+## Placeholder
 
 Attribute                         | Type
 ----------------------------------|-------------
@@ -47,7 +45,7 @@ id                                | integer
 email                             | string
 title                             | string
 
-### Bank Account
+## Bank Account
 
 Attribute                         | Type
 ----------------------------------|-------------

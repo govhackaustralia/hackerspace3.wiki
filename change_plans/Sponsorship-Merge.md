@@ -1,8 +1,6 @@
-# Sponsorship Merge
+# Current Models
 
-## Current Models
-
-### Sponsorship
+## Sponsorship
 
 Attribute           | Type
 --------------------|---------
@@ -13,7 +11,7 @@ sponsorable_type    | string
 sponsorable_id      | integer
 approved            | boolean (default: false)
 
-### ChallengeSponsorship
+## ChallengeSponsorship
 
 Attribute      | Type
 ---------------|---------
@@ -22,7 +20,7 @@ sponsor_id     | integer
 challenge_id   | integer
 approved       | boolean
 
-### EventPartnership
+## EventPartnership
 
 Attribute      | Type
 ---------------|---------
@@ -31,9 +29,9 @@ event_id       | integer
 sponsor_id     | integer
 approved       | boolean
 
-## Proposed Models
+# Proposed Models
 
-### Sponsorship
+## Sponsorship
 
 Attribute           | Type
 --------------------|---------
@@ -43,7 +41,7 @@ sponsorable_type    | string
 sponsorable_id      | integer
 approved            | boolean (default: false)
 
-### SponsorshipPlacement
+## SponsorshipPlacement
 
 Attribute           | Type
 --------------------|---------

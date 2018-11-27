@@ -56,3 +56,12 @@ found in [Constants](Constants).
 ## Configuration Documents
 
 - [Constants](Constants)
+
+## Change Plans
+
+- [Data Set Merge](Data-Set-Merge)
+- [New Competition Create](New-Competition-Create)
+- [Region Split](Region-Split)
+- [Remote Event Type](Remote-Event-Type)
+- [Sponsorship Merge](Sponsorship-Merge)
+- [User Split](User-Split)

@@ -1,11 +1,9 @@
-# Remote Competition Event Type
-
-## Purpose
+# Purpose
 
 To be able to differentiate it on the main events screen from the event
 location competition events.
 
-## Look At
+# Look At
 
 All the place where Competition event is used and see if it needs to be
 extended.
