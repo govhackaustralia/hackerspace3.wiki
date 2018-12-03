@@ -49,6 +49,16 @@ accepted_terms_and_conditions     | boolean
 how_did_you_hear                  | text
 [devise_attributes]               | [multiple]
 
+## Placeholder
+
+To be able to save a place for a user before they login as an authenticated
+user.
+
+Attribute                         | Type
+----------------------------------|--------------------------
+id                                | integer
+email                             | string
+
 ## Participant
 
 To store all user personal data that can be used across competitions.
@@ -56,8 +66,8 @@ To store all user personal data that can be used across competitions.
 Attribute                         | Type
 ----------------------------------|-------------
 id                                | integer
-user_id                           | integer
-email                             | string
+userable_id                       | integer
+userable_type                     | string
 title                             | string
 full_name                         | string  (default: '')
 preferred_name                    | string
