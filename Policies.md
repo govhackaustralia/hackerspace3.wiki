@@ -6,19 +6,13 @@ Where a preferred name has not been provided, the User's full name will be used.
 
 ## GovHack Authentication
 
-- [ ] Deadline - Stage 1
-
 This will be implemented with Devise.
 
 ## Google Account Authentication
 
-- [ ] Deadline - Stage 1
-
 This will be implemented with Omniauth.
 
 ## Picture Order
-
-- [ ] Deadline - Stage 1
 
 If none is specified, a User's ProfilePic should be chosen in the below order of
 priority.
