@@ -65,16 +65,16 @@ Note regarding must in following: the system must allow it however unless requir
   - [x] Can be contacted by GovHack.
   - [x] Consent to be added to the GovHack mailing list.
 - [x] Accounts must record t-shirt size.
-- [ ] Accounts must record bank details.
-- [ ] Accounts must not ask for bank details unless triggered by GovHack Management Team.
-- [ ] Accounts must be able to be set to ask for bank details by GovHack Management Team.
-- [ ] Accounts must record travel information.
+- [x] Accounts must record bank details.
+- [x] Accounts must not ask for bank details unless triggered by GovHack Management Team.
+- [x] Accounts must be able to be set to ask for bank details by GovHack Management Team.
+- [x] Accounts must record travel information.
    - [ ] Full legal name
-   - [ ] Departure Airport
-   - [ ] Flight Preference
+   - [x] Departure Airport
+   - [x] Flight Preference
    - [ ] Room Share Preferences
-- [ ] Accounts must not ask for travel information unless triggered by GovHack Management Team.
-- [ ] Accounts must be able to be set to ask for travel information by GovHack Management Team.
+- [x] Accounts must not ask for travel information unless triggered by GovHack Management Team.
+- [x] Accounts must be able to be set to ask for travel information by GovHack Management Team.
 
 ## Increased Privileges
 
@@ -159,7 +159,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] a flag for participants to indicate if the team is a youth team. Boolean.
   Is your team a youth team (made up by at least 75% people aged under 18 years old)?
 - [x] Team needs to have own urls.
-- [ ] Teams Public CSV add [TeamDataSet - URLs, Challenge Names],
+- [x] Teams Public CSV add [TeamDataSet - URLs, Challenge Names],
     - [x] Team Member Count, URL for Project Page.
 
 ## Regions
@@ -290,7 +290,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Event Locations must have catering information.
 - [x] Event Locations must have geographical (Lat/Long) information.
 - [x] Accounts with edit permissions must be able to view registered attending accounts.
-- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
+- [x] Accounts with edit permissions must be able to contact registered attending accounts.
 - [x] Accounts with edit permissions must be able to add attendees without accounts.
 - [x] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
 
@@ -326,8 +326,8 @@ Note regarding must in following: the system must allow it however unless requir
    * Invitations Only
 
 - [x] Accounts with edit permissions must be able to view registered attending accounts.
-- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
-- [ ] Accounts with edit permissions must be able to invite accounts.
+- [x] Accounts with edit permissions must be able to contact registered attending accounts.
+- [x] Accounts with edit permissions must be able to invite accounts.
 - [x] Accounts with edit permissions must be able to add attendees without accounts.
 
 - [x] Accounts must not be able to be registered to attend if the attendees is at capacity. Instead they will be waitlisted.
@@ -349,12 +349,12 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] National Events must have hours of operation information.
 - [x] National Events must have catering information.
 - [x] National Events must have geographical (Lat/Long) information.
-- [ ] National Events must have flight options to.
-- [ ] National Events must have flight options from.
+- [x] National Events must have flight options to.
+- [x] National Events must have flight options from.
 
 - [x] Accounts with edit permissions must be able to view registered attending accounts.
-- [ ] Accounts with edit permissions must be able to contact registered attending accounts.
-- [ ] Accounts with edit permissions must be able to invite accounts.
+- [x] Accounts with edit permissions must be able to contact registered attending accounts.
+- [x] Accounts with edit permissions must be able to invite accounts.
 - [x] Accounts with edit permissions must be able to add attendees without accounts.
 
 - [x] Accounts must not be able to registered to attend if the attendees is at capacity. Instead they will be waitlisted.
@@ -432,25 +432,25 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] Fix the issue increasing capacity and moving people off the waitlist.
 
 - [ ] Invitations to State Awards
-  - [ ] Options to view all teams that participated in the state's events and
+  - [x] Options to view all teams that participated in the state's events and
     options to invite either the whole team or just the captain.
-  - [ ] Bespoke email construction must insert team name and participant
+  - [x] Bespoke email construction must insert team name and participant
     display name.
-  - [ ] From a Default Mail but option to input a prefix identifier.
-  - [ ] preview of first e-mail in series.
-  - [ ] Preview of full list of people that the e-mail will go out to.
-  - [ ] Check that people are able to be e-mailed before sending invites.
-  - [ ] Person can be sent multiple invites but does not create additional
+  - [x] From a Default Mail but option to input a prefix identifier.
+  - [x] preview of first e-mail in series.
+  - [x] Preview of full list of people that the e-mail will go out to.
+  - [x] Check that people are able to be e-mailed before sending invites.
+  - [x] Person can be sent multiple invites but does not create additional
     registrations.
-  - [ ] Check box not to send to people if they are already attending.
+  - [x] Check box not to send to people if they are already attending.
   - [ ] e-mails render markdown / or send raw markdown for plaintext.
-  - [ ] Events Bulk Mails.
-- [ ] Entries should be identified as 'winners', 'runners up', and
+  - [x] Events Bulk Mails.
+- [x] Entries should be identified as 'winners', 'runners up', and
       'honourable mentions' for challenges (no limit on any category).
 
 - [ ] Add 'Would you like money' emails, requesting bank details, to go to
       team leader of the teams invited to the events.
-  - [ ] New Form - for entering bank details. BSB, ACC#, Acc Name, BankName/Branch.
+  - [x] New Form - for entering bank details. BSB, ACC#, Acc Name, BankName/Branch.
   - [ ] Send e-mail to finance@govhack.org when complete listing
     - Competitor Name
     - team
@@ -465,7 +465,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [ ] Golden Tickets holders get flights paid for, and can be transferred to
 another team member.
 
-- [ ] Option to send e-mails to people registered in the event.
+- [x] Option to send e-mails to people registered in the event.
 - [ ] Code of conduct needs to be agreed to by all existing and new users.
 - [ ] For new users, this is a checkbox on the terms and conditions.
 - [ ] For existing users banner message and inability to register for new events
