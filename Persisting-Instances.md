@@ -1,5 +1,3 @@
-# Persisting Instances
-
 The below shows models based on whether their instances persist beyond
 competitions.
 
