@@ -6,10 +6,10 @@ competitions.
 ## Instances Persisting Beyond a Competition
 
 - User
-- Region
 
 ## Instances Not Persisting Beyond a Competition
 
+- Region
 - Criteria
 - Sponsor
 - Assignment
