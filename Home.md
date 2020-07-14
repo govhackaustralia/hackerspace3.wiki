@@ -1,6 +1,6 @@
 # GovHack Hackerspace Wiki
 
-This is a place to store design documents for the GovHack Hackerspace.
+This is a place to store design documents and guides for the GovHack Hackerspace.
 
 ## Specifications
 
