@@ -2,6 +2,10 @@
 
 This is a place to store design documents and guides for the GovHack Hackerspace.
 
+## Guides
+
+- [Guide to Contributing to Designs](Guide-to-Contributing-to-Designs)
+
 ## Specifications
 
 - [Software Requirement Specification Checklist](Checklist)
