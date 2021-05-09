@@ -5,6 +5,7 @@ This is a place to store design documents and guides for the GovHack Hackerspace
 ## Guides
 
 - [Guide to Contributing to Designs](Guide-to-Contributing-to-Designs)
+- [Getting Hackerspace to work with WSL 2 Windows 10](https://drive.google.com/file/d/17YeZqbEMT00dSTq7z0HrgMlg_7GqRAmb/view)
 
 ## Templates
 
