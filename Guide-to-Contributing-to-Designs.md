@@ -4,7 +4,7 @@ The Design Project is where all proposed designs are stored to be progressively 
 
 ## Layout
 
-Layouts are are written in [HAML](http://haml.info/) and rendered in HTML.
+Layouts are are written in HTML and information populated with Ruby in erb brackets `<%= some_ruby %>`.
 
 These are stored in `app/views`
 
