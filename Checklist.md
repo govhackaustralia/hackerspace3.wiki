@@ -392,7 +392,7 @@ Note regarding must in following: the system must allow it however unless requir
 - [x] eligibility based on have have data_story? video? and source_code_url
 - [x] eligibility can change when updated.
 - [x] Only team members with a published project and GovHack Volunteers.
-- [y] Have a column on projects that shows what you voted and the score.
+- [x] Have a column on projects that shows what you voted and the score.
 - [x] Just can't vote on your own projects.
 - [x] a window popup on the public project for peoples choice and judges to vote.
 - [x] make sure judges can mark teams eligibility.
@@ -466,13 +466,13 @@ Note regarding must in following: the system must allow it however unless requir
 another team member.
 
 - [x] Option to send e-mails to people registered in the event.
-- [ ] Code of conduct needs to be agreed to by all existing and new users.
+- [x] Code of conduct needs to be agreed to by all existing and new users.
 - [ ] For new users, this is a checkbox on the terms and conditions.
 - [ ] For existing users banner message and inability to register for new events
   till code of conduct agreed to.
 - [ ] implement static terms and conditions in the footer
-- [ ] Have option to include judges in peoples choice count on separate endpoint.
-- [ ] Ability for Govhack management team to add delete and update scorecards.
+- [x] Have option to include judges in peoples choice count on separate endpoint.
+- [x] Ability for Govhack management team to add delete and update scorecards.
 
 ## Wednesday Morning
 
